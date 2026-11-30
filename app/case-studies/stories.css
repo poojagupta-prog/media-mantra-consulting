@@ -477,3 +477,8 @@
   .cs-split-objective, .cs-split-feature { grid-template-columns: 1fr; gap: 1.5rem; }
   .cs-feature-photo { aspect-ratio: 16 / 9; }
 }
+
+.cs-section-figure img { display: block; width: 100%; height: auto; }
+.cs-section-figure figcaption { margin-top: .55rem; color: #556654; font-size: .75rem; }
+.cs-narrative .cs-section-figure { margin-top: 1.25rem; }
+.cs-press-list .cs-section-figure { align-self: start; }

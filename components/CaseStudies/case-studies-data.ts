@@ -230,6 +230,28 @@ const entries = [
     ],
     gallery: ["/images/case-studies/centurion/architectural-model.webp"],
   },
+  {
+    slug: "21k-school",
+    sector: "Education PR",
+    source: {
+      brand: "21K School",
+      title: "Introducing 21K School to GCC and expat families in the UAE",
+      description: "How Media Mantra introduced 21K School’s Global North Cohort through seven placements in English and Arabic, from national dailies to community news.",
+      image: "/images/case-studies/21k-school/online-lesson.webp",
+      alt: "Illustration of a pupil attending an online lesson beside her mother, with Dubai visible through the window",
+      services: ["Education PR", "Media Relations", "Bilingual Outreach"],
+      challenge: "Introduce an unfamiliar school to GCC and expatriate families making decisions about their children’s education.",
+      approach: "Lead with the education gap in the GCC and explain how the school’s borderless, Cambridge-accredited model aims to address it.",
+    },
+    execution: "Place the announcement with national dailies, business platforms and community outlets in English and Arabic.",
+    result: "The campaign’s estimated reach ranged from 6.27 million to 20.2 million. Khaleej Times and Gulf News together accounted for over 90% of the campaign’s estimated reach.",
+    metrics: [
+      { value: "7/7", label: "Planned placements published" },
+      { value: "2", label: "National daily placements" },
+      { value: "2", label: "Languages of publication" },
+    ],
+    gallery: [],
+  },
 ] as const;
 
 export const portfolioSectors = [

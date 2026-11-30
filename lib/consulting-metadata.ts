@@ -235,6 +235,13 @@ const pageDetails: Record<string, PageDetails> = {
     keywords: ["DECA × UNICO PR case study", "UAE PR campaign", "Dubai PR results"],
     article: true,
   },
+  "/case-studies/21k-school": {
+    title: "21K School UAE Launch | Education PR Case Study",
+    description: "How Media Mantra introduced 21K School’s Global North Cohort to GCC and expat families through seven English and Arabic media placements in the UAE.",
+    socialTitle: "Introducing 21K School to families in the UAE",
+    keywords: ["21K School", "UAE education PR", "Global North Cohort"],
+    article: true,
+  },
   "/case-studies/centurion-properties-uae-real-estate-pr": {
     title: "Centurion Properties UAE Real Estate PR Case Study",
     description: "How Media Mantra brought Centurion Properties' milestones and its AED 10.5 billion CITIC Construction agreement to UAE business and property media.",

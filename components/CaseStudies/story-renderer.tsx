@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import type { ComposedStudy, StorySection } from "./story-types";
+import type { ComposedStudy, StoryImage, StorySection } from "./story-types";
 import { AnimatedMetric, StoryGallery } from "./story-interactions";
 
 function Breadcrumbs({ brand }: { brand: string }) {
@@ -221,6 +221,16 @@ export function StoryContents({ study, story }: ComposedStudy) {
 }
 
 /** Low-level sections can be reordered and combined independently for every story. */
+function SectionFigure({ image }: { image: StoryImage }) {
+  return (
+    <figure className="cs-section-figure">
+      <Image src={image.src} alt={image.alt} width={960} height={720}
+        sizes="(max-width: 768px) 100vw, 45vw" />
+      <figcaption>{image.caption}</figcaption>
+    </figure>
+  );
+}
+
 export function StorySectionView({ section }: { section: StorySection }) {
   const label = <p className="cs-eyebrow">{section.eyebrow}</p>;
   switch (section.kind) {
@@ -299,6 +309,7 @@ export function StorySectionView({ section }: { section: StorySection }) {
                   </div>
                 </div>
               ))}
+              {section.image && <SectionFigure image={section.image} />}
             </div>
           </div>
         </section>
@@ -403,6 +414,7 @@ export function StorySectionView({ section }: { section: StorySection }) {
           <div className="cs-wrap cs-editorial-grid">
             <div>
               {label}
+              {section.image && <SectionFigure image={section.image} />}
               {section.aside && (
                 <p className="cs-margin-note">{section.aside}</p>
               )}
