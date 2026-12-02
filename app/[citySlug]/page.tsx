@@ -28,11 +28,15 @@ async function resolveCity({ params }: CityProps) {
 
 export async function generateMetadata(props: CityProps): Promise<Metadata> {
   const city = await resolveCity(props);
-  if (city.slug === "pr-agencies-in-dubai") return consultingMetadata("/pr-agencies-in-dubai");
+  const robots = { index: false, follow: false };
+  if (city.slug === "pr-agencies-in-dubai") {
+    return { ...consultingMetadata("/pr-agencies-in-dubai"), robots };
+  }
   const title = `PR Agency in ${city.name}, ${city.country} | Media Mantra`;
   const url = `/${city.slug}`;
   const images = [{ url: city.hero, alt: city.heroAlt }];
   return {
+    robots,
     title: { absolute: title }, description: city.intro, alternates: { canonical: url },
     keywords: [`PR agency in ${city.name}`, `public relations ${city.name}`],
     openGraph: { title, description: city.intro, url, images },
