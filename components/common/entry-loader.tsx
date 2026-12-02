@@ -28,6 +28,7 @@ export function EntryLoader() {
       skipTween?.kill();
       document.body.style.overflow = previousOverflow;
       setVisible(false);
+      window.dispatchEvent(new Event("media-mantra:intro-complete"));
     };
     const skip = () => {
       if (skipping) return;

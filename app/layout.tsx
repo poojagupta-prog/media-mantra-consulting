@@ -11,6 +11,7 @@ import { ScrollToSection } from "@/components/ui/scroll-to-section";
 import { AnchorNavigation } from "@/components/common/anchor-navigation";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
+import cities from "@/data/cities.json";
 import { links, services } from "@/components/common/data";
 import { ContactModalProvider } from "@/components/common/contact-modal";
 
@@ -24,6 +25,7 @@ const breadcrumbLabels: Record<string, string> = {
   "/gallery": "Gallery",
   "/podcasts": "Podcasts",
   "/dubai-it": "Dubai-it",
+  ...Object.fromEntries(cities.map(({ name, slug }) => [`/${slug}`, `PR agency in ${name}`])),
   ...Object.fromEntries(
     services.map(({ slug, title }) => [`/services/${slug}`, title]),
   ),
@@ -112,7 +114,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Suspense>
             {children}
           </main>
-          <Footer />
+          <Footer cities={cities.map(({ name, slug }) => ({ name, slug }))} />
         </ContactModalProvider>
         <AnalyticsCookies />
       </body>

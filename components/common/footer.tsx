@@ -7,7 +7,9 @@ import { links, services } from "./data";
 import { ScrollToSection } from "@/components/ui/scroll-to-section";
 import { offices, founderEmail } from "./contact-details";
 
-export function Footer() {
+type CityLink = { name: string; slug: string };
+
+export function Footer({ cities }: { cities: CityLink[] }) {
   const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
@@ -119,6 +121,14 @@ export function Footer() {
           ))}
         </nav>
       </div>
+      <nav aria-label="Cities" className="mx-auto grid w-[min(1440px,calc(100%-112px))] gap-5 border-b border-white/15 py-6 max-[768px]:w-[calc(100%-40px)] md:grid-cols-[220px_1fr]">
+        <h2 className="font-mono text-[10px] uppercase tracking-[.13em] text-[#92dfd4]">Cities</h2>
+        <div className="flex flex-wrap gap-x-8 gap-y-3">
+          {cities.map(({ name, slug }) => (
+            <Link key={slug} href={`/${slug}`} className="text-sm text-white/70 hover:text-[#92dfd4]">{name}</Link>
+          ))}
+        </div>
+      </nav>
       <div
         aria-hidden="true"
         className="mx-auto w-[min(1440px,calc(100%-112px))] max-[768px]:w-[calc(100%-40px)] pt-5 text-[clamp(2.8rem,8vw,8rem)] font-semibold leading-none tracking-[-.08em] text-[#324340]"

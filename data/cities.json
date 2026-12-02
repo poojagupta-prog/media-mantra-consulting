@@ -1,0 +1,279 @@
+[
+  {
+    "name": "Dubai",
+    "slug": "pr-agencies-in-dubai",
+    "arabic": "دبي",
+    "country": "UAE",
+    "intro": "From our office in Business Bay, we bring Dubai’s founders, places and ideas to the journalists who cover them. In Arabic and English.",
+    "hero": "/images/dubai-it/dubai-after.png",
+    "heroAlt": "The Burj Khalifa above Downtown Dubai at dusk.",
+    "districtImage": "/dubai-aerial-map.webp",
+    "districtAlt": "Aerial view of the Dubai coastline.",
+    "districts": [
+      {
+        "name": "Business Bay",
+        "arabic": "الخليج التجاري",
+        "story": "Our home district. For a founder announcing an expansion, we build the pitch around what changes for customers, then prepare the founder for questions from the business press.",
+        "service": "Media relations",
+        "slug": "media-relations"
+      },
+      {
+        "name": "Downtown & DIFC",
+        "arabic": "وسط دبي ومركز دبي المالي العالمي",
+        "story": "A flagship opening and a financial partnership need different introductions. We shape the launch around the people behind it and the detail an editor can verify.",
+        "service": "Strategic content planning",
+        "slug": "strategic-content-planning"
+      },
+      {
+        "name": "Dubai Marina & JLT",
+        "arabic": "دبي مارينا وأبراج بحيرات جميرا",
+        "story": "For residential and lifestyle brands, the story often starts at street level. A resident, a new gathering place or a change to the waterfront can give a neighbourhood story its voice.",
+        "service": "Public relations",
+        "slug": "public-relations"
+      },
+      {
+        "name": "Palm Jumeirah",
+        "arabic": "نخلة جميرا",
+        "story": "For a hotel opening or a branded residence, we help travel and design editors experience the property through a hosted visit, a conversation with the architect or a first look.",
+        "service": "Events and launches",
+        "slug": "event-management"
+      }
+    ],
+    "services": {
+      "media-relations": "We pitch Arabic- and English-language newsrooms, arrange briefings and prepare your spokespeople for interviews.",
+      "public-relations": "For a UAE market entry or a new partnership, we shape the announcement and plan who needs to hear it first.",
+      "social-digital-media": "We adapt campaign stories for social channels and help your team respond to the questions people ask there.",
+      "event-management": "From a Business Bay press breakfast to a Palm Jumeirah opening, we coordinate invitations, media access and follow-up.",
+      "reputation-building-management": "We monitor coverage, prepare your team for difficult questions and help you communicate clearly when an issue breaks.",
+      "seo-performance-marketing": "We build search and paid campaigns around the terms your Dubai customers use, then track the enquiries they generate."
+    },
+    "caseKey": "centurion",
+    "workLabel": "Selected Dubai work",
+    "contactHeading": "Dubai team.",
+    "contactLead": "Meet the",
+    "officeLabel": "Business Bay office"
+  },
+  {
+    "name": "Abu Dhabi",
+    "slug": "pr-agencies-in-abudhabi",
+    "arabic": "أبوظبي",
+    "country": "UAE",
+    "intro": "Media Mantra Consultancy FZCO is a PR agency serving Abu Dhabi from Dubai. We help ambitious brands earn coverage in UAE and GCC media, from institutional announcements to corporate and consumer launches.",
+    "hero": "/images/cities/abudhabi.webp",
+    "heroAlt": "Illustrated skyline of Abu Dhabi.",
+    "districtImage": "/images/cities/abudhabi.webp",
+    "districtAlt": "Illustrated skyline of Abu Dhabi.",
+    "districts": [
+      {
+        "name": "Al Maryah Island & ADGM",
+        "arabic": "جزيرة الماريه وسوق أبوظبي العالمي",
+        "story": "Finance and investment announcements.",
+        "service": "Media relations",
+        "slug": "media-relations"
+      },
+      {
+        "name": "Saadiyat Island",
+        "arabic": "جزيرة السعديات",
+        "story": "Culture, tourism and luxury property.",
+        "service": "Strategic content planning",
+        "slug": "strategic-content-planning"
+      },
+      {
+        "name": "Yas Island",
+        "arabic": "جزيرة ياس",
+        "story": "Entertainment, leisure and consumer launches.",
+        "service": "Public relations",
+        "slug": "public-relations"
+      },
+      {
+        "name": "Corniche & Downtown",
+        "arabic": "الكورنيش ووسط المدينة",
+        "story": "Corporate, government-linked and institutional stories.",
+        "service": "Events and launches",
+        "slug": "event-management"
+      },
+      {
+        "name": "Masdar City",
+        "arabic": "مدينة مصدر",
+        "story": "Sustainability, climate and technology.",
+        "service": "Media relations",
+        "slug": "media-relations"
+      }
+    ],
+    "services": {
+      "media-relations": "We prepare pitches for editors covering finance and culture in Abu Dhabi, with interviews and briefing material in Arabic and English.",
+      "public-relations": "We plan announcements for brands entering Abu Dhabi, from the first partner briefing to the public launch.",
+      "social-digital-media": "We adapt campaign stories for the channels your Abu Dhabi customers follow and track their questions.",
+      "event-management": "For a Saadiyat exhibition opening, we coordinate invitations, interview slots and follow-up coverage.",
+      "reputation-building-management": "We prepare spokespeople for sensitive announcements and monitor how the story develops in Abu Dhabi.",
+      "seo-performance-marketing": "We plan search and paid campaigns around local demand for finance and culture and measure the enquiries they bring."
+    },
+    "caseKey": "centurion",
+    "workLabel": "Selected regional work · UAE",
+    "contactLead": "Discuss your",
+    "contactHeading": "Abu Dhabi brief.",
+    "officeLabel": "Served by our Business Bay office"
+  },
+  {
+    "name": "Riyadh",
+    "slug": "pr-agencies-in-riyadh",
+    "arabic": "الرياض",
+    "country": "Saudi Arabia",
+    "intro": "Media Mantra Consultancy FZCO is a PR agency serving Riyadh and the wider Kingdom from Dubai. We help international and regional brands earn coverage in Saudi and GCC media, in English and Arabic.",
+    "hero": "/images/cities/riyadh.webp",
+    "heroAlt": "Illustrated skyline of Riyadh.",
+    "districtImage": "/images/cities/riyadh.webp",
+    "districtAlt": "Illustrated skyline of Riyadh.",
+    "districts": [
+      {
+        "name": "King Abdullah Financial District",
+        "arabic": "مركز الملك عبدالله المالي",
+        "story": "Finance and corporate announcements.",
+        "service": "Media relations",
+        "slug": "media-relations"
+      },
+      {
+        "name": "Olaya",
+        "arabic": "العليا",
+        "story": "Retail, business and professional services.",
+        "service": "Strategic content planning",
+        "slug": "strategic-content-planning"
+      },
+      {
+        "name": "Diplomatic Quarter",
+        "arabic": "الحي الدبلوماسي",
+        "story": "Institutional and international organisations.",
+        "service": "Public relations",
+        "slug": "public-relations"
+      },
+      {
+        "name": "Diriyah",
+        "arabic": "الدرعية",
+        "story": "Heritage, tourism and large-scale development stories.",
+        "service": "Events and launches",
+        "slug": "event-management"
+      }
+    ],
+    "services": {
+      "media-relations": "We prepare pitches for editors covering finance and retail in Riyadh, with interviews and briefing material in Arabic and English.",
+      "public-relations": "We plan announcements for brands entering Riyadh, from the first partner briefing to the public launch.",
+      "social-digital-media": "We adapt campaign stories for the channels your Riyadh customers follow and track their questions.",
+      "event-management": "For a retail launch in Olaya, we coordinate invitations, interview slots and follow-up coverage.",
+      "reputation-building-management": "We prepare spokespeople for sensitive announcements and monitor how the story develops in Riyadh.",
+      "seo-performance-marketing": "We plan search and paid campaigns around local demand for finance and retail and measure the enquiries they bring."
+    },
+    "caseKey": "deca",
+    "workLabel": "Selected regional work · UAE",
+    "contactLead": "Discuss your",
+    "contactHeading": "Riyadh brief.",
+    "officeLabel": "Served by our Business Bay office"
+  },
+  {
+    "name": "Sharjah",
+    "slug": "pr-agencies-in-sharjah",
+    "arabic": "الشارقة",
+    "country": "UAE",
+    "intro": "Media Mantra Consultancy FZCO is a PR agency serving Sharjah from Dubai. We help brands in culture, education, real estate and retail earn coverage in UAE and GCC media.",
+    "hero": "/images/cities/sharjah.webp",
+    "heroAlt": "Illustrated skyline of Sharjah.",
+    "districtImage": "/images/cities/sharjah.webp",
+    "districtAlt": "Illustrated skyline of Sharjah.",
+    "districts": [
+      {
+        "name": "Al Majaz",
+        "arabic": "المجاز",
+        "story": "Tourism, leisure and community stories.",
+        "service": "Media relations",
+        "slug": "media-relations"
+      },
+      {
+        "name": "Heritage Area",
+        "arabic": "منطقة التراث",
+        "story": "Culture, arts and heritage.",
+        "service": "Strategic content planning",
+        "slug": "strategic-content-planning"
+      },
+      {
+        "name": "University City",
+        "arabic": "المدينة الجامعية",
+        "story": "Education and research.",
+        "service": "Public relations",
+        "slug": "public-relations"
+      },
+      {
+        "name": "Aljada",
+        "arabic": "الجادة",
+        "story": "Real estate and lifestyle developments.",
+        "service": "Events and launches",
+        "slug": "event-management"
+      }
+    ],
+    "services": {
+      "media-relations": "We prepare pitches for editors covering education and heritage in Sharjah, with interviews and briefing material in Arabic and English.",
+      "public-relations": "We plan announcements for brands entering Sharjah, from the first partner briefing to the public launch.",
+      "social-digital-media": "We adapt campaign stories for the channels your Sharjah customers follow and track their questions.",
+      "event-management": "For a preview in the Heritage Area, we coordinate invitations, interview slots and follow-up coverage.",
+      "reputation-building-management": "We prepare spokespeople for sensitive announcements and monitor how the story develops in Sharjah.",
+      "seo-performance-marketing": "We plan search and paid campaigns around local demand for education and heritage and measure the enquiries they bring."
+    },
+    "caseKey": "education",
+    "workLabel": "Selected regional work · UAE",
+    "contactLead": "Discuss your",
+    "contactHeading": "Sharjah brief.",
+    "officeLabel": "Served by our Business Bay office"
+  },
+  {
+    "name": "Doha",
+    "slug": "pr-agencies-in-doha",
+    "arabic": "الدوحة",
+    "country": "Qatar",
+    "intro": "Media Mantra Consultancy FZCO is a PR agency serving Doha from Dubai. We help brands earn coverage in Qatari and GCC media through media relations, reputation management and events.",
+    "hero": "/images/cities/doha.webp",
+    "heroAlt": "Illustrated skyline of Doha.",
+    "districtImage": "/images/cities/doha.webp",
+    "districtAlt": "Illustrated skyline of Doha.",
+    "districts": [
+      {
+        "name": "West Bay",
+        "arabic": "الخليج الغربي",
+        "story": "Corporate, finance and government-linked stories.",
+        "service": "Media relations",
+        "slug": "media-relations"
+      },
+      {
+        "name": "Lusail",
+        "arabic": "لوسيل",
+        "story": "Real estate, sport and entertainment.",
+        "service": "Strategic content planning",
+        "slug": "strategic-content-planning"
+      },
+      {
+        "name": "The Pearl-Qatar",
+        "arabic": "اللؤلؤة",
+        "story": "Luxury residential and lifestyle.",
+        "service": "Public relations",
+        "slug": "public-relations"
+      },
+      {
+        "name": "Msheireb Downtown",
+        "arabic": "مشيرب قلب الدوحة",
+        "story": "Culture, design and heritage.",
+        "service": "Events and launches",
+        "slug": "event-management"
+      }
+    ],
+    "services": {
+      "media-relations": "We prepare pitches for editors covering sport and hospitality in Doha, with interviews and briefing material in Arabic and English.",
+      "public-relations": "We plan announcements for brands entering Doha, from the first partner briefing to the public launch.",
+      "social-digital-media": "We adapt campaign stories for the channels your Doha customers follow and track their questions.",
+      "event-management": "For a West Bay media briefing, we coordinate invitations, interview slots and follow-up coverage.",
+      "reputation-building-management": "We prepare spokespeople for sensitive announcements and monitor how the story develops in Doha.",
+      "seo-performance-marketing": "We plan search and paid campaigns around local demand for sport and hospitality and measure the enquiries they bring."
+    },
+    "caseKey": "deca",
+    "workLabel": "Selected regional work · UAE",
+    "contactLead": "Discuss your",
+    "contactHeading": "Doha brief.",
+    "officeLabel": "Served by our Business Bay office"
+  }
+]

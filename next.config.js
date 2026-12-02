@@ -60,7 +60,6 @@ const nextConfig = {
         })),
       ),
       ...[
-        "/pr-agencies-in-dubai",
         "/pr-agencies-in-dubai-uae",
         "/pr-agency-in-dubai-uae",
       ].flatMap((path) =>

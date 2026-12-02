@@ -1,0 +1,32 @@
+{
+  "centurion": {
+    "href": "/case-studies/centurion-properties-uae-real-estate-pr",
+    "title": "Centurion",
+    "accent": "Properties.",
+    "copy": "AED 10.5 billion gave editors a sense of the scale of Centurion’s agreement with CITIC Construction. We took that story to the business and property desks covering Dubai’s growth.",
+    "image": "/images/case-studies/centurion/architectural-model.webp",
+    "alt": "Illustration of a residential scale model in a Dubai design studio.",
+    "stat": "40+",
+    "label": "media placements across the Centurion campaign"
+  },
+  "deca": {
+    "href": "/case-studies/deca-unico-partnership-pr-campaign",
+    "title": "DECA ×",
+    "accent": "UNICO.",
+    "copy": "A Dubai property partnership gave business and real estate editors a concrete story. Our English and Arabic outreach explained what the appointment meant for the partners and their residential projects.",
+    "image": "/images/case-studies/deca-unico/connected-residences.webp",
+    "alt": "Illustration of connected residential buildings.",
+    "stat": "15",
+    "label": "reported media placements"
+  },
+  "education": {
+    "href": "/case-studies/bradford-international-alliance-education-pr",
+    "title": "Bradford",
+    "accent": "International Alliance.",
+    "copy": "A four-month UAE programme combined graduation coverage with features on flexible education, business skills and careers.",
+    "image": "/images/case-studies/education/learning-commons.webp",
+    "alt": "Illustration of an education learning commons.",
+    "stat": "115",
+    "label": "reported media placements"
+  }
+}

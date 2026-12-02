@@ -16,6 +16,13 @@ type PageDetails = {
 const siteOrigin = "https://mediamantraconsulting.com";
 
 const pageDetails: Record<string, PageDetails> = {
+  "/pr-agencies-in-dubai": {
+    title: "PR Agency in Dubai | Media Mantra Consultancy FZCO",
+    description: "Meet our Business Bay PR team. Explore media relations, launch campaigns and reputation management across Dubai, with a closer look at our work for Centurion Properties.",
+    socialTitle: "Public relations in Dubai | Media Mantra",
+    imageUrl: "/og/pr-agencies-in-dubai.jpg",
+    imageAlt: "The Burj Khalifa above the lights of Downtown Dubai at dusk",
+  },
   "/": {
     title: "PR Agency in Dubai, UAE | Media Mantra Consultancy FZCO",
     description: "Media Mantra Consultancy FZCO is a PR agency in Dubai, UAE for media relations, reputation management, events and digital PR. Talk to our team today.",
