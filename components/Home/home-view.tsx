@@ -22,7 +22,7 @@ import { Marquee } from "@/components/ui/marquee";
 
 export function HomeView({ children }: { children?: ReactNode }) {
   return (
-    <div className="[&_section[id]]:scroll-mt-[100px] [&_h2]:text-balance [&_h3]:text-balance [&_p]:text-pretty">
+    <div className="[&_section[id]]:scroll-mt-[11px] [&_h2]:text-balance [&_h3]:text-balance [&_p]:text-pretty">
       <ScrollProgress />
       {children}
       <HeroSection />
