@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+  scroll-padding-top: 89px;
+}
+
 /* Form-only enquiry dialog, using the site's paper, ink and teal palette. */
 .contact-modal {
   position: fixed;
@@ -890,7 +894,7 @@
   transform: rotate(-6deg);
 }
 .awards-recognition {
-  scroll-margin-top: 100px;
+  scroll-margin-top: 11px;
 }
 .recognition-intro {
   padding-block: 70px;
@@ -1002,7 +1006,7 @@
   gap: 22px;
   align-items: start;
   margin-bottom: 55px;
-  scroll-margin-top: 100px !important;
+  scroll-margin-top: 11px !important;
 }
 .honours-group:last-child { margin-bottom: 0; }
 .honours-category {

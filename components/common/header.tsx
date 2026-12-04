@@ -4,7 +4,7 @@ import { BrandStar } from "@/components/ui/brand-star";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { NavGroup, navGroups } from "./nav-group";
@@ -12,8 +12,22 @@ import { links, services } from "./data";
 
 const navigationLinks = links.filter(([href]) => href !== "/contact-us");
 
+function subscribeToScroll(onScroll: () => void) {
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => window.removeEventListener("scroll", onScroll);
+}
+
+function getScrolled() {
+  return window.scrollY > 0;
+}
+
+function getServerScrolled() {
+  return false;
+}
+
 export function Header() {
   const pathname = usePathname();
+  const scrolled = useSyncExternalStore(subscribeToScroll, getScrolled, getServerScrolled);
   const [open, setOpen] = useState(false);
   const [openServices, setOpenServices] = useState(false);
   const [desktopServices, setDesktopServices] = useState(false);
@@ -22,7 +36,9 @@ export function Header() {
     setOpenServices(false);
   };
   return (
-    <header className="relative z-50 border-b border-black/10 bg-background">
+    <header
+      className={`sticky top-0 z-50 border-b border-black/10 transition-[background-color,box-shadow,backdrop-filter] duration-200 ${scrolled ? "bg-background/50 shadow-sm backdrop-blur-sm" : "bg-background"}`}
+    >
       <div className="mx-auto w-[min(1440px,calc(100%-112px))] max-[768px]:w-[calc(100%-40px)] flex h-[88px] items-center justify-between gap-8">
         <Link
           href="/"
