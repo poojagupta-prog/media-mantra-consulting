@@ -32,13 +32,13 @@ export async function generateMetadata(props: CityProps): Promise<Metadata> {
   if (city.slug === "pr-agencies-in-dubai") {
     return { ...consultingMetadata("/pr-agencies-in-dubai"), robots };
   }
-  const title = `PR Agency in ${city.name}, ${city.country} | Media Mantra`;
+  const title = `PR Agencies in ${city.name}, ${city.country} | Media Mantra`;
   const url = `/${city.slug}`;
   const images = [{ url: city.hero, alt: city.heroAlt }];
   return {
     robots,
     title: { absolute: title }, description: city.intro, alternates: { canonical: url },
-    keywords: [`PR agency in ${city.name}`, `public relations ${city.name}`],
+    keywords: [`PR agencies in ${city.name}`, `public relations ${city.name}`],
     openGraph: { title, description: city.intro, url, images },
     twitter: { card: "summary_large_image", title, description: city.intro, images },
   };
@@ -81,7 +81,7 @@ export default async function CityPage(props: CityProps) {
           <div className="flex items-start justify-between gap-4">
             <div className="max-w-[30rem]">
               <h1 id="city-title" className="text-[clamp(1.5rem,2.8vw,2.75rem)] leading-[1.06] font-medium tracking-[-.045em]" data-intro-copy>
-                PR agency in {city.name}, {city.country}
+                PR agencies in {city.name}, {city.country}
               </h1>
               <p className="mt-5 max-w-[39ch] text-base leading-relaxed text-white md:text-lg" data-intro-copy>
                 {city.intro}
@@ -99,6 +99,19 @@ export default async function CityPage(props: CityProps) {
               <span className="-ml-[.05em] block w-fit whitespace-nowrap leading-[.9] font-semibold tracking-[-.085em]" style={{ fontSize: `min(${Math.min(25, 125 / city.name.length)}vw, 26rem)` }} data-title-line>{city.name}</span>
             </div>
             <div className="mt-5 h-px origin-left bg-white/60" data-hero-rule />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="overview-title" className="bg-[#edf3ef]">
+        <div className={`${sectionWidth} grid items-center gap-8 py-[clamp(4rem,8vw,8rem)] md:grid-cols-2 md:gap-[clamp(3rem,7vw,7rem)]`}>
+          <div>
+            <p className={`${kicker} text-teal`}><span className={rule} /> Overview</p>
+            <h2 id="overview-title" className={`${heading} mt-5 mb-6`}>Public relations <em className={`${serif} block text-teal`}>in {city.name}.</em></h2>
+            <p className={`${bodyCopy} max-w-[48ch] text-[#4d5553]`}>{city.overview.copy}</p>
+          </div>
+          <div className="relative aspect-[3/2] overflow-hidden">
+            <Image src={city.overview.image} alt={city.overview.alt} fill sizes="(min-width: 1552px) 650px, (min-width: 768px) 42vw, 92vw" className="object-cover" />
           </div>
         </div>
       </section>
@@ -180,6 +193,26 @@ export default async function CityPage(props: CityProps) {
           <Button light>Discuss your PR brief</Button>
         </div>
       </section>
+
+      <nav aria-labelledby="other-cities-title" className={`${sectionWidth} py-[clamp(3.5rem,6vw,6rem)]`}>
+        <h2 id="other-cities-title" className={heading}>Explore <em className={`${serif} text-teal`}>other cities</em></h2>
+        <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-4">
+          {cities.filter(({ slug }) => slug !== city.slug).map(({ slug, name, hero, country }) => (
+            <li key={slug}>
+              <Link href={`/${slug}`} className="group block">
+                <div className="relative aspect-[3/2] overflow-hidden">
+                  <Image src={hero} alt="" fill sizes="(min-width: 1552px) 340px, (min-width: 1024px) 22vw, 45vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-2 text-xl font-medium group-hover:text-teal">
+                  {name}
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </div>
+                <span className="text-sm text-[#4d5553]">{country}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </CityMotion>
   );
 }

@@ -25,7 +25,7 @@ const breadcrumbLabels: Record<string, string> = {
   "/gallery": "Gallery",
   "/podcasts": "Podcasts",
   "/dubai-it": "Dubai-it",
-  ...Object.fromEntries(cities.map(({ name, slug }) => [`/${slug}`, `PR agency in ${name}`])),
+  ...Object.fromEntries(cities.map(({ name, slug }) => [`/${slug}`, `PR agencies in ${name}`])),
   ...Object.fromEntries(
     services.map(({ slug, title }) => [`/services/${slug}`, title]),
   ),

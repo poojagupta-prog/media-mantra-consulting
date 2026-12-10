@@ -5,6 +5,11 @@
     "arabic": "دبي",
     "country": "UAE",
     "intro": "From our office in Business Bay, we bring Dubai’s founders, places and ideas to the journalists who cover them. In Arabic and English.",
+    "overview": {
+      "copy": "A new address in Business Bay means something different to a property editor and a future tenant. We help developers and founders explain what is opening, who it serves and why it matters to the people who live or work there.",
+      "image": "/images/dubai-it/difc-after.png",
+      "alt": "View of Dubai’s financial district."
+    },
     "hero": "/images/dubai-it/dubai-after.png",
     "heroAlt": "The Burj Khalifa above Downtown Dubai at dusk.",
     "districtImage": "/dubai-aerial-map.webp",
@@ -58,7 +63,12 @@
     "slug": "pr-agencies-in-abudhabi",
     "arabic": "أبوظبي",
     "country": "UAE",
-    "intro": "Media Mantra Consultancy FZCO is a PR agency serving Abu Dhabi from Dubai. We help ambitious brands earn coverage in UAE and GCC media, from institutional announcements to corporate and consumer launches.",
+    "intro": "Media Mantra Consultancy FZCO serves Abu Dhabi from its Dubai office. We help ambitious brands earn coverage in UAE and GCC media, from institutional announcements to corporate and consumer launches.",
+    "overview": {
+      "copy": "An announcement from Al Maryah Island might turn on the terms of a partnership. A season launch on Saadiyat Island needs artists, dates and a reason to visit. We work with each team to give editors the details their readers need.",
+      "image": "/images/case-studies/21k-school/newsroom.webp",
+      "alt": "Folded newspapers and a tablet on a sunlit newsroom desk."
+    },
     "hero": "/images/cities/abudhabi.webp",
     "heroAlt": "Illustrated skyline of Abu Dhabi.",
     "districtImage": "/images/cities/abudhabi.webp",
@@ -119,7 +129,12 @@
     "slug": "pr-agencies-in-riyadh",
     "arabic": "الرياض",
     "country": "Saudi Arabia",
-    "intro": "Media Mantra Consultancy FZCO is a PR agency serving Riyadh and the wider Kingdom from Dubai. We help international and regional brands earn coverage in Saudi and GCC media, in English and Arabic.",
+    "intro": "Media Mantra Consultancy FZCO serves Riyadh and the wider Kingdom from its Dubai office. We help international and regional brands earn coverage in Saudi and GCC media, in English and Arabic.",
+    "overview": {
+      "copy": "For a business opening in Olaya or a development taking shape in Diriyah, the first question is what will change for people nearby. We build the story around those details and prepare spokespeople to discuss them in Arabic and English.",
+      "image": "/images/case-studies/deca-unico/community-courtyard.webp",
+      "alt": "Architectural illustration of a landscaped courtyard between residential buildings."
+    },
     "hero": "/images/cities/riyadh.webp",
     "heroAlt": "Illustrated skyline of Riyadh.",
     "districtImage": "/images/cities/riyadh.webp",
@@ -173,7 +188,12 @@
     "slug": "pr-agencies-in-sharjah",
     "arabic": "الشارقة",
     "country": "UAE",
-    "intro": "Media Mantra Consultancy FZCO is a PR agency serving Sharjah from Dubai. We help brands in culture, education, real estate and retail earn coverage in UAE and GCC media.",
+    "intro": "Media Mantra Consultancy FZCO serves Sharjah from its Dubai office. We help brands in culture, education, real estate and retail earn coverage in UAE and GCC media.",
+    "overview": {
+      "copy": "A research announcement from University City and an exhibition in the Heritage Area reach different readers. We help researchers explain their findings and curators introduce the people and ideas behind a show.",
+      "image": "/images/case-studies/education/professional-learning.webp",
+      "alt": "Editorial illustration of a notebook, laptop and book in a learning space."
+    },
     "hero": "/images/cities/sharjah.webp",
     "heroAlt": "Illustrated skyline of Sharjah.",
     "districtImage": "/images/cities/sharjah.webp",
@@ -227,7 +247,12 @@
     "slug": "pr-agencies-in-doha",
     "arabic": "الدوحة",
     "country": "Qatar",
-    "intro": "Media Mantra Consultancy FZCO is a PR agency serving Doha from Dubai. We help brands earn coverage in Qatari and GCC media through media relations, reputation management and events.",
+    "intro": "Media Mantra Consultancy FZCO serves Doha from its Dubai office. We help brands earn coverage in Qatari and GCC media through media relations, reputation management and events.",
+    "overview": {
+      "copy": "For a waterfront opening on The Pearl-Qatar, readers want to know when they can visit and what they will find. For a corporate announcement in West Bay, editors need figures and a spokesperson. We shape each brief around those questions.",
+      "image": "/images/case-studies/real-estate/waterfront-residences.webp",
+      "alt": "Architectural illustration of limestone residences overlooking the water."
+    },
     "hero": "/images/cities/doha.webp",
     "heroAlt": "Illustrated skyline of Doha.",
     "districtImage": "/images/cities/doha.webp",
