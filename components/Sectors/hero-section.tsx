@@ -66,7 +66,7 @@ export function HeroSection() {
           ))}
         </div>
         <div className="mt-7 flex items-center justify-between gap-6 font-mono text-[10px] uppercase tracking-[.12em] text-teal">
-          <span>12 sectors. Countless possibilities.</span>
+          <span>{sectors.length} sectors. Countless possibilities.</span>
           <BrandStar
             size={28}
             aria-hidden="true"

@@ -13,6 +13,7 @@ import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import cities from "@/data/cities.json";
 import { links, services } from "@/components/common/data";
+import { sectors } from "@/components/Sectors/sectors-data";
 import { ContactModalProvider } from "@/components/common/contact-modal";
 
 const breadcrumbLabels: Record<string, string> = {
@@ -29,6 +30,7 @@ const breadcrumbLabels: Record<string, string> = {
   ...Object.fromEntries(
     services.map(({ slug, title }) => [`/services/${slug}`, title]),
   ),
+  ...Object.fromEntries(sectors.map(({ slug, title }) => [`/sectors/${slug}`, title])),
 };
 
 export const metadata: Metadata = {
