@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: PageProps<"/sectors/[slug]">)
   return {
     title: sector.title,
     description: sector.overview,
+    robots: { index: false, follow: false },
     alternates: { canonical: path },
     openGraph: {
       type: "website",
