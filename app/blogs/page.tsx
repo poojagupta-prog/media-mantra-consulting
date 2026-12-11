@@ -35,7 +35,7 @@ export async function generateMetadata({
   searchParams: Params;
 }): Promise<Metadata> {
   const query = await searchParams;
-  const robots = { index: false, follow: true };
+  const robots = { index: false, follow: false };
   if (!first(query.page) && !first(query.q) && !first(query.category)) {
     const metadata = consultingMetadata("/blogs");
     return Object.keys(query).length ? { ...metadata, robots } : metadata;
