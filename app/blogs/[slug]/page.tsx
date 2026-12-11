@@ -188,7 +188,21 @@ async function Article({ params }: Props) {
             </ul>
           )}
           {!!blog.faqs?.length && (
-            <BlogFaq key={blog.slug} faqs={blog.faqs} />
+            <>
+              <JsonLd
+                data={{
+                  "@context": schemaContext,
+                  "@type": "FAQPage",
+                  "@id": `${url}#faq`,
+                  mainEntity: blog.faqs.map(({ question, answer }) => ({
+                    "@type": "Question",
+                    name: question,
+                    acceptedAnswer: { "@type": "Answer", text: answer },
+                  })),
+                }}
+              />
+              <BlogFaq key={blog.slug} faqs={blog.faqs} />
+            </>
           )}
           {blog.comments?.enabled && (
             <Comments key={blog.slug} slug={blog.slug} />
