@@ -252,6 +252,28 @@ const entries = [
     ],
     gallery: [],
   },
+  {
+    slug: "bnw-developments-taj-wellington-mews",
+    sector: "Real Estate PR",
+    source: {
+      brand: "BNW Developments",
+      title: "Launching Taj Wellington Mews on Al Marjan Island",
+      description: "Media Mantra secured 33 English and Arabic media placements for BNW Developments’ launch of Taj Wellington Mews in Ras Al Khaimah.",
+      image: "/images/case-studies/real-estate/wellness-atrium.webp",
+      alt: "AI-generated illustration of a fictional travertine atrium with a curved staircase and reflecting pool",
+      services: ["Real Estate PR", "Media Relations", "Bilingual Outreach"],
+      challenge: "Introduce Taj Wellington Mews to UAE investors and homebuyers.",
+      approach: "Connect the IHCL partnership with Ras Al Khaimah’s growth as a destination.",
+    },
+    execution: "Pitch the launch to national, trade and community publications in English and Arabic.",
+    result: "The launch earned 33 placements, including coverage in Khaleej Times and Al Khaleej.",
+    metrics: [
+      { value: "33", label: "Media placements" },
+      { value: "5", label: "Tier 1 placements" },
+      { value: "2", label: "Languages" },
+    ],
+    gallery: [],
+  },
 ] as const;
 
 export const portfolioSectors = [

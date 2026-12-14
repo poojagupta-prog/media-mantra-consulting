@@ -249,6 +249,13 @@ const pageDetails: Record<string, PageDetails> = {
     keywords: ["21K School", "UAE education PR", "Global North Cohort"],
     article: true,
   },
+  "/case-studies/bnw-developments-taj-wellington-mews": {
+    title: "BNW Developments | Taj Wellington Mews PR Case Study",
+    description: "How Media Mantra secured 33 English and Arabic media placements for BNW Developments’ launch of Taj Wellington Mews on Al Marjan Island.",
+    socialTitle: "BNW Developments launches Taj Wellington Mews on Al Marjan Island",
+    keywords: ["BNW Developments", "Taj Wellington Mews", "Ras Al Khaimah real estate PR"],
+    article: true,
+  },
   "/case-studies/centurion-properties-uae-real-estate-pr": {
     title: "Centurion Properties UAE Real Estate PR Case Study",
     description: "How Media Mantra brought Centurion Properties' milestones and its AED 10.5 billion CITIC Construction agreement to UAE business and property media.",
