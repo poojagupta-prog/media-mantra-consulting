@@ -9,8 +9,10 @@ export type ContactEnquiry = {
   phone: string;
   company: string;
   service: string;
-  message: string;
-};
+} & (
+  | { kind?: "contact"; message: string }
+  | { kind: "schedule"; scheduledAt: string; timeZone: string }
+);
 
 /** POSTs an enquiry as JSON. The endpoint must return a successful HTTP status. */
 export function useContactForm(endpoint = "/api/contact") {

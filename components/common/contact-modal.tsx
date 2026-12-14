@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ArrowUpRight, Check, LoaderCircle, X } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Check, LoaderCircle, X } from "lucide-react";
 import { ContactModalContext } from "@/hooks/use-contact-modal";
 import { useContactForm } from "@/hooks/use-contact-form";
 import { services } from "./data";
@@ -23,25 +23,49 @@ export function ContactModalProvider({
   children: ReactNode;
   endpoint?: string;
 }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const open = useCallback(() => setIsOpen(true), []);
-  const close = useCallback(() => setIsOpen(false), []);
+  const [mode, setMode] = useState<"contact" | "schedule" | null>(null);
+  const open = useCallback(() => setMode("contact"), []);
+  const close = useCallback(() => setMode(null), []);
 
   return (
-    <ContactModalContext.Provider value={{ isOpen, open, close }}>
+    <ContactModalContext.Provider value={{ isOpen: !!mode, open, close }}>
       {children}
-      {isOpen && <ContactModal endpoint={endpoint} onClose={close} />}
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => setMode("schedule")}
+        className="fixed bottom-[max(2rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-40 flex items-center gap-2 rounded-full border border-white/50 bg-teal px-4 py-3 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#005e63] sm:left-8 sm:px-5 sm:py-4"
+      >
+        <CalendarClock size={20} aria-hidden="true" />
+        Schedule a Call
+      </button>
+      {mode && (
+        <ContactModal
+          scheduling={mode === "schedule"}
+          endpoint={endpoint}
+          onClose={close}
+        />
+      )}
     </ContactModalContext.Provider>
   );
 }
 
+function localMinute(date: Date) {
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+  return local.toISOString().slice(0, 16);
+}
+
 function ContactModal({
+  scheduling,
   endpoint,
   onClose,
 }: {
+  scheduling: boolean;
   endpoint: string;
   onClose: () => void;
 }) {
+  const [minimum] = useState(() => localMinute(new Date(Date.now() + 60_000)));
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -97,7 +121,7 @@ function ContactModal({
           type="button"
           onClick={onClose}
           className="contact-modal-close"
-          aria-label="Close contact form"
+          aria-label={scheduling ? "Close scheduling form" : "Close contact form"}
         >
           <X size={19} aria-hidden="true" />
         </button>
@@ -106,28 +130,57 @@ function ContactModal({
           onSubmit={(event) => {
             event.preventDefault();
             const data = new FormData(event.currentTarget);
-            void submit({
+            const details = {
               name: String(data.get("name") ?? "").trim(),
               email: String(data.get("email") ?? "").trim(),
               countryCode: String(data.get("countryCode") ?? "").trim(),
               phone: String(data.get("phone") ?? "").trim(),
               company: String(data.get("company") ?? "").trim(),
               service: String(data.get("service") ?? ""),
-              message: String(data.get("message") ?? "").trim(),
-            });
+            };
+            if (scheduling) {
+              const value = String(data.get("scheduledAt"));
+              const date = new Date(value);
+              if (
+                !Number.isFinite(date.getTime()) ||
+                date <= new Date() ||
+                localMinute(date) !== value
+              ) {
+                const input = event.currentTarget.elements.namedItem("scheduledAt");
+                if (input instanceof HTMLInputElement) {
+                  input.setCustomValidity("Choose a valid future date and time.");
+                  input.reportValidity();
+                }
+                return;
+              }
+              void submit({
+                ...details,
+                kind: "schedule",
+                scheduledAt: date.toISOString(),
+                timeZone,
+              });
+            } else {
+              void submit({
+                ...details,
+                message: String(data.get("message") ?? "").trim(),
+              });
+            }
           }}
         >
           <div className="contact-modal-eyebrow">
             <BrandStar size={34} /> Start a conversation
           </div>
           <h2 id={titleId} className="contact-modal-title">
-            Good things start
-            <br />
-            with <em>hello.</em>
+            {scheduling ? (
+              <>Schedule a <em>Call</em></>
+            ) : (
+              <>Good things start<br />with <em>hello.</em></>
+            )}
           </h2>
           <p id={descriptionId} className="contact-modal-description">
-            Tell us a little about your brand. Let’s make your next chapter
-            worth talking about.
+            {scheduling
+              ? "Choose a time that works for you. Our team will confirm by email."
+              : "Tell us a little about your brand. Let’s make your next chapter worth talking about."}
           </p>
           <fieldset
             disabled={isSubmitting || status === "success"}
@@ -147,7 +200,7 @@ function ContactModal({
               />
             </label>
             <label>
-              Work email <span aria-hidden="true">*</span>
+              {scheduling ? "Email" : "Work email"} <span aria-hidden="true">*</span>
               <input
                 name="email"
                 type="email"
@@ -168,7 +221,7 @@ function ContactModal({
               />
             </label>
             <label className="sm:col-span-2">
-              What can we help with? <span aria-hidden="true">*</span>
+              {scheduling ? "Service" : "What can we help with?"} <span aria-hidden="true">*</span>
               <select name="service" defaultValue="" required>
                 <option value="" disabled>
                   Select a service
@@ -181,16 +234,29 @@ function ContactModal({
                 <option>Something else</option>
               </select>
             </label>
-            <label className="sm:col-span-2">
-              Your big idea <span aria-hidden="true">*</span>
-              <textarea
-                name="message"
-                rows={3}
-                placeholder="Your goals, your challenges, or that spark of an idea…"
-                required
-                maxLength={5000}
-              />
-            </label>
+            {scheduling ? (
+              <label className="sm:col-span-2">
+                Preferred date and time ({timeZone}) <span aria-hidden="true">*</span>
+                <input
+                  name="scheduledAt"
+                  type="datetime-local"
+                  min={minimum}
+                  onInput={(event) => event.currentTarget.setCustomValidity("")}
+                  required
+                />
+              </label>
+            ) : (
+              <label className="sm:col-span-2">
+                Your big idea <span aria-hidden="true">*</span>
+                <textarea
+                  name="message"
+                  rows={3}
+                  placeholder="Your goals, your challenges, or that spark of an idea…"
+                  required
+                  maxLength={5000}
+                />
+              </label>
+            )}
           </fieldset>
           <p className="contact-modal-note">
             * Required fields. We’ll use these details to respond to your
@@ -207,8 +273,9 @@ function ContactModal({
           )}
           {status === "success" && (
             <p id={feedbackId} role="status" className="contact-modal-feedback">
-              Thank you — your enquiry has been sent. We look forward to
-              connecting.
+              {scheduling
+                ? "Request sent. We’ll email you to confirm the call."
+                : "Thank you — your enquiry has been sent. We look forward to connecting."}
             </p>
           )}
           <button
@@ -223,7 +290,7 @@ function ContactModal({
               ? "Sending your enquiry…"
               : status === "success"
                 ? "Enquiry sent"
-                : "Let’s make it happen"}
+                : scheduling ? "Request a call" : "Let’s make it happen"}
             <span aria-hidden="true">
               {isSubmitting ? (
                 <LoaderCircle size={19} className="animate-spin" />

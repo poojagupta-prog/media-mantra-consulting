@@ -276,3 +276,43 @@ test("phone validation accepts different country codes and preserves leading zer
     assert.ok(sent.text.includes(`Phone: ${countryCode} ${phone}`));
   }
 });
+
+const schedule = {
+  ...enquiry,
+  message: undefined,
+  kind: "schedule",
+  scheduledAt: "2099-01-20T22:30:00.000Z",
+  timeZone: "Asia/Kolkata",
+};
+
+test("scheduling emails the requested local time and UTC through contact SMTP", async () => {
+  let email;
+  const recipient = "team@example.com";
+  const post = handler({ ...emailEnv, CONTACT_TO_EMAIL: recipient }, async (mail) => {
+    email = mail;
+    return { accepted: [recipient] };
+  });
+  assert.equal((await post(request(schedule))).status, 200);
+  assert.equal(email.subject, "Enquiry Schedule");
+  assert.match(email.text, /^Enquiry Schedule\n/);
+  assert.match(email.text, /21 January 2099.*04:00 \(Asia\/Kolkata\)/);
+  assert.ok(email.text.includes(schedule.scheduledAt));
+  assert.doesNotMatch(email.text, /Message:|undefined/);
+  assert.deepEqual(Array.from(email.to), [recipient]);
+  assert.equal(email.replyTo, schedule.email);
+  assert.equal(email.from, emailEnv.CONTACT_FROM_EMAIL);
+});
+
+test("scheduling rejects missing, invalid and past call times before delivery", async () => {
+  for (const invalid of [
+    { scheduledAt: undefined },
+    { scheduledAt: "invalid" },
+    { scheduledAt: "2099-02-30T12:00:00.000Z" },
+    { scheduledAt: "2000-01-01T12:00:00.000Z" },
+    { timeZone: "invalid" },
+    { timeZone: undefined },
+    { kind: "contact" },
+  ]) {
+    assert.equal((await handler(emailEnv)(request({ ...schedule, ...invalid }))).status, 400);
+  }
+});

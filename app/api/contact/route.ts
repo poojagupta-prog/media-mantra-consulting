@@ -80,6 +80,7 @@ export async function POST(request: Request) {
   }
 
   const fields = body as Record<string, unknown>;
+  const scheduling = fields.kind === "schedule";
   const limits = {
     name: 120,
     email: 254,
@@ -87,7 +88,7 @@ export async function POST(request: Request) {
     phone: 14,
     company: 150,
     service: 200,
-    message: 5000,
+    ...(scheduling ? { scheduledAt: 24, timeZone: 100 } : { message: 5000 }),
   };
   const enquiry: Record<string, string> = {};
   for (const [key, limit] of Object.entries(limits)) {
@@ -121,6 +122,27 @@ export async function POST(request: Request) {
       { error: "Please check your country code and phone number." },
       { status: 400 },
     );
+  }
+
+  let callTime = "";
+  if (scheduling) {
+    const date = new Date(enquiry.scheduledAt);
+    if (!(date.getTime() > Date.now()) || date.toISOString() !== enquiry.scheduledAt) {
+      return Response.json(
+        { error: "Choose a valid future date and time." },
+        { status: 400 },
+      );
+    }
+    try {
+      const formatter = new Intl.DateTimeFormat("en-GB", {
+        dateStyle: "long",
+        timeStyle: "short",
+        timeZone: enquiry.timeZone,
+      });
+      callTime = `${formatter.format(date)} (${enquiry.timeZone})`;
+    } catch {
+      return Response.json({ error: "Invalid time zone." }, { status: 400 });
+    }
   }
 
   const host = process.env.SMTP_HOST?.trim();
@@ -167,9 +189,11 @@ export async function POST(request: Request) {
       from,
       to: recipients,
       replyTo: enquiry.email,
-      subject: `New website enquiry: ${enquiry.service}`,
+      subject: scheduling ? "Enquiry Schedule" : `New website enquiry: ${enquiry.service}`,
       text: [
-        "New enquiry from the Media Mantra Consulting website",
+        scheduling
+          ? "Enquiry Schedule"
+          : "New enquiry from the Media Mantra Consulting website",
         "",
         `Name: ${enquiry.name}`,
         `Email: ${enquiry.email}`,
@@ -177,8 +201,9 @@ export async function POST(request: Request) {
         `Company: ${enquiry.company || "Not provided"}`,
         `Service: ${enquiry.service}`,
         "",
-        "Message:",
-        enquiry.message,
+        ...(scheduling
+          ? [`Preferred call time: ${callTime}`, `UTC: ${enquiry.scheduledAt}`]
+          : ["Message:", enquiry.message]),
       ].join("\n"),
     });
     if (
