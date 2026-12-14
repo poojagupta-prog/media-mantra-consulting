@@ -20,6 +20,12 @@ import { offices } from "@/components/common/contact-details";
 
 const [dubaiOffice] = offices;
 
+const whatsappMessage = `Hi Media Mantra Consultancy FZCO Team,
+
+I'm looking for professional PR and communications services in Dubai. I'd like to explore how your team can help my business with media relations, brand visibility, reputation management, and strategic communications.
+
+Could someone from your team assist me with the details?`;
+
 const breadcrumbLabels: Record<string, string> = {
   ...Object.fromEntries(links),
   "/contact-us": "Contact",
@@ -123,7 +129,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer cities={cities.map(({ name, slug }) => ({ name, slug }))} />
         </ContactModalProvider>
         <a
-          href={`https://wa.me/${dubaiOffice.telephone.slice(1)}`}
+          href={`https://wa.me/${dubaiOffice.telephone.slice(1)}?text=${encodeURIComponent(whatsappMessage)}`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with Media Mantra on WhatsApp (opens in a new tab)"
