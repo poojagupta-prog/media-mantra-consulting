@@ -76,7 +76,7 @@ export const featuredAward = {
   description:
     "Udit Pathak recognised as a leading PR & communications professional for his work in the Middle East",
   announcement:
-    "https://www.linkedin.com/posts/uditpathak_mediamantra-imagexxawards2026-publicrelations-activity-7468181386911264768-Z3GG",
+    "https://mediamantraconsulting.com/blogs/mdme-awards-2026-in-dubai",
 };
 
 // Source: https://mediamantraglobal.com/awards/

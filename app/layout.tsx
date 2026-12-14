@@ -2,6 +2,7 @@ import { JsonLd } from "@/components/common/json-ld";
 import { configuredSiteUrl } from "@/lib/site-url.mjs";
 import { siteSchema } from "@/lib/schema";
 import type { Metadata } from "next";
+import Image from "next/image";
 import "./globals.css";
 import { EntryLoader } from "@/components/common/entry-loader";
 import { AnalyticsCookies } from "@/components/common/analytics-cookies";
@@ -15,6 +16,9 @@ import cities from "@/data/cities.json";
 import { links, services } from "@/components/common/data";
 import { sectors } from "@/components/Sectors/sectors-data";
 import { ContactModalProvider } from "@/components/common/contact-modal";
+import { offices } from "@/components/common/contact-details";
+
+const [dubaiOffice] = offices;
 
 const breadcrumbLabels: Record<string, string> = {
   ...Object.fromEntries(links),
@@ -118,6 +122,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer cities={cities.map(({ name, slug }) => ({ name, slug }))} />
         </ContactModalProvider>
+        <a
+          href={`https://wa.me/${dubaiOffice.telephone.slice(1)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with Media Mantra on WhatsApp (opens in a new tab)"
+          className="fixed right-[max(2rem,env(safe-area-inset-right))] bottom-[max(2rem,env(safe-area-inset-bottom))] z-40 rounded-full bg-white p-1 shadow-lg transition-transform hover:scale-105"
+        >
+          <Image src="/WhatsApp.svg" alt="" width={56} height={56} />
+        </a>
         <AnalyticsCookies />
       </body>
     </html>
