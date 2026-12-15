@@ -3,15 +3,25 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { services } from "@/components/common/data";
 import { serviceImages } from "@/lib/service-images";
 
 const control = "grid size-11 cursor-pointer place-items-center rounded-full border border-foreground/25 text-teal hover:bg-teal hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:bg-transparent aria-disabled:hover:text-teal";
 
+function scrollOneService(track: HTMLUListElement, direction: -1 | 1) {
+  const [first, second] = track.children;
+  if (!first || !second) return;
+
+  const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+  track.scrollBy({ left: direction * step });
+}
+
 export function ServicesSlider() {
+  const sliderRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -34,23 +44,55 @@ export function ServicesSlider() {
     };
   }, []);
 
+  useEffect(() => {
+    const slider = sliderRef.current;
+    const track = trackRef.current;
+    if (paused || !slider || !track) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const canHover = window.matchMedia("(hover: hover)");
+    const timer = window.setInterval(() => {
+      if (document.hidden || reducedMotion.matches || slider.matches(":focus-within, :active")) return;
+      if (canHover.matches && slider.matches(":hover")) return;
+
+      const { top, bottom } = track.getBoundingClientRect();
+      if (bottom <= 0 || top >= window.innerHeight) return;
+
+      const end = track.scrollWidth - track.clientWidth;
+      if (end <= 1) return;
+
+      if (end - track.scrollLeft <= 1) {
+        track.scrollTo({ left: 0, behavior: "instant" });
+      } else {
+        scrollOneService(track, 1);
+      }
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
   function move(direction: -1 | 1) {
     if (direction === -1 ? edges.start : edges.end) return;
     const track = trackRef.current;
-    if (!track || track.children.length < 2) return;
-
-    const [first, second] = track.children;
-    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    track.scrollBy({ left: direction * step });
+    if (track) scrollOneService(track, direction);
   }
 
   return (
-    <>
+    <div ref={sliderRef}>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h2 id="services-heading" className="text-[clamp(2rem,4vw,3.5rem)] leading-none font-[540] tracking-[-.07em]">
           Our <em className="font-[Georgia,serif] font-normal text-teal">services.</em>
         </h2>
         <div className="flex gap-2">
+          <button
+            type="button"
+            className={`${control} motion-reduce:hidden`}
+            aria-label={paused ? "Resume service autoplay" : "Pause service autoplay"}
+            aria-controls="services-track"
+            onClick={() => setPaused((current) => !current)}
+          >
+            {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+          </button>
           <button type="button" className={control} aria-label="Previous service" aria-controls="services-track" aria-disabled={edges.start} onClick={() => move(-1)}>
             <ArrowLeft size={20} aria-hidden="true" />
           </button>
@@ -83,6 +125,6 @@ export function ServicesSlider() {
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }
