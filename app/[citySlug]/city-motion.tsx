@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export function CityMotion({ children }: { children: ReactNode }) {
+export function CityMotion({ children, arabic }: { children: ReactNode; arabic: boolean }) {
   const citySlug = usePathname();
   const root = useRef<HTMLDivElement>(null);
 
@@ -59,7 +59,16 @@ export function CityMotion({ children }: { children: ReactNode }) {
       return () => window.removeEventListener("media-mantra:intro-complete", playIntro);
     });
     return () => media.revert();
-  }, [citySlug]);
+  }, [citySlug, arabic]);
 
-  return <div ref={root} className="bg-background text-foreground">{children}</div>;
+  return (
+    <div
+      ref={root}
+      lang={arabic ? "ar" : "en"}
+      dir={arabic ? "rtl" : "ltr"}
+      className="bg-background text-foreground rtl:font-[Tahoma,Arial,sans-serif] rtl:[&_*]:tracking-normal rtl:[&_em]:font-sans rtl:[&_em]:not-italic rtl:[_:is(h1,h2,h3)]:leading-snug rtl:[&_svg.lucide-arrow-up-right]:-scale-x-100 rtl:[&_svg.lucide-arrow-right]:-scale-x-100"
+    >
+      {children}
+    </div>
+  );
 }

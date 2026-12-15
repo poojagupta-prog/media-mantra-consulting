@@ -17,7 +17,7 @@ export function Button({
   onClick?: () => void;
 }) {
   const NavigationLink = href === "/contact-us" ? ContactModalLink : Link;
-  const className = `group inline-flex items-center gap-8 rounded-full py-2 pl-6 pr-2 text-xs font-medium transition-colors ${light ? "bg-white text-foreground hover:bg-[#c6eee5]" : "bg-teal text-white hover:bg-[#005e63]"}`;
+  const className = `group inline-flex items-center gap-8 rounded-full py-2 ps-6 pe-2 text-xs font-medium transition-colors ${light ? "bg-white text-foreground hover:bg-[#c6eee5]" : "bg-teal text-white hover:bg-[#005e63]"}`;
   const content = (
     <>
       {children}
