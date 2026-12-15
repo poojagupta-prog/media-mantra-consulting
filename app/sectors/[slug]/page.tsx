@@ -11,6 +11,7 @@ import { FAQ } from "@/components/common/faq";
 import { BrandStar } from "@/components/ui/brand-star";
 import { SectorMotion } from "./sector-motion";
 import { CTA } from "@/components/Sectors/cta";
+import { ServicesSlider } from "@/components/Sectors/services-slider";
 import { portfolioStudies, type PortfolioStudy } from "@/components/CaseStudies/case-studies-data";
 import { photo, sectors } from "@/components/Sectors/sectors-data";
 import { faqJsonLd, sectorFaqs } from "@/components/Sectors/sector-faqs";
@@ -135,7 +136,7 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
           <span className={label}>On this page</span>
           <div className="mt-2 flex flex-wrap gap-x-[1.1rem] gap-y-1 font-mono text-[.8rem] font-medium tracking-[.025em] min-[761px]:mt-0 min-[761px]:gap-x-[1.7rem] [&_a]:py-[.35rem] [&_a:hover]:text-teal [&_a:hover]:underline">
             <a href="#overview">Overview</a><a href="#audiences">Audiences</a><a href="#approach">Approach</a>
-            <a href="#challenges">Challenges</a><a href="#briefing">Briefing</a><a href="#case-studies">Case studies</a>
+            <a href="#challenges">Challenges</a><a href="#briefing">Briefing</a><a href="#services">Services</a><a href="#case-studies">Case studies</a>
             {faqs.length > 0 && <a href="#faq">FAQ</a>}
           </div>
         </nav>
@@ -219,6 +220,12 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
             <p className={`${copy} mb-6 max-w-[46ch]`}>These materials give us a starting point for a first conversation about {sector.title}.</p>
             <ul>{sector.briefing.map((item) => <li key={item} data-row className="flex items-baseline gap-4 border-t border-foreground/20 py-4 text-[clamp(1rem,1.5vw,1.35rem)] tracking-[-.025em]"><Check className="mt-1 shrink-0 self-start text-teal" size={18} aria-hidden="true" />{item}</li>)}</ul>
           </div>
+        </div>
+      </section>
+
+      <section id="services" aria-labelledby="services-heading" className="scroll-mt-28 bg-[#e0efea] py-[clamp(2.5rem,5vw,4.5rem)]">
+        <div className={shell}>
+          <ServicesSlider />
         </div>
       </section>
 
