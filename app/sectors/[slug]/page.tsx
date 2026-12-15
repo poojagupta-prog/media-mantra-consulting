@@ -53,17 +53,17 @@ export async function generateMetadata({ params }: PageProps<"/sectors/[slug]">)
 
 function StudyGrid({ studies }: { studies: PortfolioStudy[] }) {
   return (
-    <div className="grid gap-6 min-[761px]:grid-cols-2">
+    <div className={`grid gap-4 min-[761px]:grid-cols-2 ${studies.length >= 3 ? "lg:grid-cols-3" : ""}`}>
       {studies.map((study) => (
-        <Link key={study.slug} href={`/case-studies/${study.slug}`} className="group flex flex-col overflow-hidden rounded-[3px] bg-background first:col-span-full first:grid min-[761px]:first:grid-cols-[1.05fr_1fr] min-[761px]:nth-2:last:col-span-full min-[761px]:nth-2:last:grid min-[761px]:nth-2:last:grid-cols-[1fr_1.05fr]">
-          <div className="relative aspect-[2/1] overflow-hidden group-first:aspect-[16/10] min-[761px]:group-first:aspect-auto min-[761px]:group-first:min-h-[clamp(15rem,27vw,29rem)] min-[761px]:group-[&:nth-child(2):last-child]:col-start-2 min-[761px]:group-[&:nth-child(2):last-child]:row-start-1 min-[761px]:group-[&:nth-child(2):last-child]:aspect-auto">
-            <Image className="object-cover transition-transform duration-700 ease-[cubic-bezier(.2,.6,.2,1)] group-hover:scale-[1.045] group-focus-visible:scale-[1.045]" src={study.image} alt={study.alt} fill sizes="(max-width: 700px) 100vw, 50vw" />
+        <Link key={study.slug} href={`/case-studies/${study.slug}`} className="group flex flex-col overflow-hidden rounded-[3px] bg-background">
+          <div className="relative aspect-[5/2] max-h-44 overflow-hidden">
+            <Image className="object-cover transition-transform duration-700 ease-[cubic-bezier(.2,.6,.2,1)] group-hover:scale-[1.045] group-focus-visible:scale-[1.045]" src={study.image} alt={study.alt} fill sizes={studies.length >= 3 ? "(min-width: 1024px) 33vw, (min-width: 761px) 50vw, 100vw" : "(min-width: 761px) 50vw, 100vw"} />
           </div>
-          <div className="flex flex-1 flex-col items-start p-[clamp(1.6rem,3.2vw,4rem)] min-[761px]:group-[&:nth-child(2):last-child]:col-start-1 min-[761px]:group-[&:nth-child(2):last-child]:row-start-1">
+          <div className="flex flex-1 flex-col items-start p-[clamp(1rem,2vw,1.5rem)]">
             <span className={label}>{study.brand} · {study.sector}</span>
-            <h3 className="my-[.9rem] text-[clamp(1.65rem,2.3vw,2.75rem)] leading-[1.1] font-medium tracking-[-.05em] group-first:text-[clamp(2.1rem,3.3vw,4rem)]">{study.listingTitle ?? study.title}</h3>
-            <p className="max-w-[52ch] leading-[1.65] text-muted">{study.listingDescription ?? study.description}</p>
-            <span className="mt-auto inline-flex items-center gap-2.5 pt-[1.6rem] text-[.85rem] font-semibold text-teal">Read case study <ArrowUpRight size={18} /></span>
+            <h3 className="my-2 text-[clamp(1.25rem,1.8vw,1.75rem)] leading-[1.15] font-medium tracking-[-.04em]">{study.listingTitle ?? study.title}</h3>
+            <p className="max-w-[52ch] text-sm leading-relaxed text-muted">{study.listingDescription ?? study.description}</p>
+            <span className="mt-auto inline-flex items-center gap-2.5 pt-3 text-[.85rem] font-semibold text-teal">Read case study <ArrowUpRight size={16} /></span>
           </div>
         </Link>
       ))}
@@ -208,11 +208,11 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
         </div>
       </section>
 
-      <section id="case-studies" className="bg-[#e3eae7] py-(--space)">
+      <section id="case-studies" className="bg-[#e3eae7] py-[clamp(2.5rem,5vw,4.5rem)]">
         <div className={shell}>
-          <div className="mb-[clamp(2rem,4vw,4rem)] flex flex-col items-start justify-between gap-8 min-[761px]:flex-row min-[761px]:items-end">
-            <h2 data-reveal className={display}>{related.length ? "Related case" : "Selected case"} <em className="text-teal">studies.</em></h2>
-            <Link href="/case-studies" className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-foreground px-[1.4rem] py-[.95rem] text-[.85rem] font-semibold text-white hover:bg-teal">View all case studies <ArrowUpRight size={18} /></Link>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <h2 data-reveal className="text-[clamp(2rem,4vw,3.5rem)] leading-none font-[540] tracking-[-.07em]">{related.length ? `${sector.title}` : "Selected Case"} <em className="font-[Georgia,serif] font-normal text-teal">studies.</em></h2>
+            <Link href="/case-studies" className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-foreground px-4 py-3 text-[.85rem] font-semibold text-white hover:bg-teal">View all case studies <ArrowUpRight size={16} /></Link>
           </div>
           {related.length ? <StudyGrid studies={related} /> : (
             <Suspense fallback={<p role="status">Loading case studies…</p>}>
