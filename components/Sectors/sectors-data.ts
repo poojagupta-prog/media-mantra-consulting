@@ -13,6 +13,7 @@ export type Sector = {
   label: string;
   image: string;
   alt: string;
+  hero?: { image: string; alt: string; position: string };
   description: string;
   tags: string;
   caseStudySector?: (typeof portfolioSectors)[number];
@@ -540,6 +541,48 @@ export const sectors: Sector[] = [
     description:
       "Someone fitting a course around work may want to see a weekly timetable. An employer may want to see what a learner can do with the skills they have practised. We work with schools, universities and training providers to answer those questions through sample lessons, assessed projects and interviews with educators. With learners’ permission, we include their experience and explain which qualification they are working towards.",
     tags: "Education / Professional training / Workforce skills",
+  },
+  {
+    title: "Healthcare PR",
+    slug: "healthcare-pr",
+    audiences: [
+      {
+        name: "Patients and families",
+        question:
+          "Who is this service for, and how can I access it? Clear details about locations, appointments and what to expect help people plan their next step.",
+      },
+      {
+        name: "Healthcare journalists and industry partners",
+        question:
+          "What has changed, and who will it affect? Verified figures and access to a clinical or operational lead give the announcement context.",
+      },
+    ],
+    pitch:
+      "For a new clinic or service in Dubai, offer a briefing with the clinical lead on who it serves, how referrals work and where it fits into the local care pathway.",
+    briefing: [
+      "Confirmed service scope, locations and launch dates",
+      "Sources for public claims and an approved clinical spokesperson",
+      "Documented consent for any patient stories or images",
+    ],
+    overview:
+      "We help hospitals, clinics and health technology teams in the UAE explain their services and share news with the people it affects.",
+    approach:
+      "We work with clinical and communications teams to prepare launch announcements, expert interviews and responses to media enquiries. We agree on who reviews public claims and tailor the material to each audience.",
+    challenge:
+      "A service announcement can raise questions about eligibility, access and outcomes. Readers need practical answers, and clinical teams need time to review the details.",
+    resolution:
+      "We confirm the service details, prepare answers to likely questions and agree on the evidence and approvals needed before publication.",
+    label: "Clear communication about care",
+    image: "/images/gallery/1780553189692.jpeg",
+    alt: "Group receiving a health and wellness award on stage",
+    hero: {
+      image: "/images/sectors/healthcare-pr.webp",
+      alt: "A doctor speaking into a journalist’s microphone in a Dubai hospital",
+      position: "62% 15%",
+    },
+    description:
+      "A new clinic opening, an expanded hospital service or a health technology launch each brings different questions. We speak with the people delivering the service and use their answers to shape media briefings, interviews and public announcements. Patients can find out how to access the service, while journalists have a named expert and verified details to draw on.",
+    tags: "Healthcare / Service launches / Media relations",
   },
 ];
 

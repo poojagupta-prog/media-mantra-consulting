@@ -69,6 +69,20 @@ const nextConfig = {
           statusCode: 301,
         })),
       ),
+      ...Object.entries({
+        "/fashion-pr-agency-in-dubai-across-uae": "/sectors/fashion-pr",
+        "/dubais-leading-luxury-lifestyle-pr-agency": "/sectors/luxury-lifestyle-pr",
+        "/b2b-pr-agency-in-dubai": "/sectors/b2b-pr",
+        "/event-pr-agency": "/services/event-management",
+        "/healthcare-pr-agency": "/sectors/healthcare-pr",
+        "/financial-pr-agency-in-dubai": "/sectors/financial-pr",
+      }).flatMap(([path, destination]) =>
+        [path, `${path}/`].map((source) => ({
+          source,
+          destination,
+          permanent: true,
+        })),
+      ),
       { source: "/:path+/", destination: "/:path+", permanent: true },
       { source: "/about", destination: "/about-us", permanent: true },
       {
@@ -77,15 +91,7 @@ const nextConfig = {
         permanent: true,
       },
       { source: "/contact", destination: "/contact-us", permanent: true },
-      ...[
-        "/b2b-pr-agency-in-dubai",
-        "/event-pr-agency",
-        "/fashion-pr-agency-in-dubai-across-uae",
-        "/financial-pr-agency-in-dubai",
-        "/healthcare-pr-agency",
-        "/dubais-leading-luxury-lifestyle-pr-agency",
-        "/pr-agencies-in-uae",
-      ].map((source) => ({ source, destination: "/", permanent: true })),
+      { source: "/pr-agencies-in-uae", destination: "/", permanent: true },
     ];
   },
   images: {

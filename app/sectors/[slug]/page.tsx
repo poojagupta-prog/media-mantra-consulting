@@ -91,7 +91,16 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
     <SectorMotion key={sector.slug}>
       <header className="relative isolate overflow-hidden bg-[#103b40] text-white after:absolute after:inset-0 after:-z-1 after:bg-[linear-gradient(90deg,#07191ce0,#07191c15_88%),linear-gradient(0deg,#081a1cea,#081a1c14_76%,#081a1c77)]" data-cover>
         <div className="absolute inset-x-0 -inset-y-[6%] -z-1" data-cover-image>
-          <Image className="object-cover" src={photo(sector.image, 1920)} alt={sector.alt} fill preload unoptimized sizes="100vw" />
+          <Image
+            className="object-cover"
+            src={photo(sector.hero?.image ?? sector.image, 1920)}
+            alt={sector.hero?.alt ?? sector.alt}
+            style={{ objectPosition: sector.hero?.position }}
+            fill
+            preload
+            unoptimized
+            sizes="100vw"
+          />
         </div>
         <div className={`${shell} flex min-h-[clamp(28rem,69svh,38rem)] flex-col justify-between pt-[clamp(1.4rem,3vw,3.3rem)] pb-6 min-[761px]:min-h-[clamp(32rem,76svh,57rem)]`}>
           <div className="flex items-center justify-between gap-8 text-[#d8fff6]">
