@@ -2,6 +2,7 @@ import { ArrowDownRight, MapPin } from "lucide-react";
 import { Reveal } from "../ui/reveal";
 import ContactForm from "../common/contact-form";
 import { offices, founderEmail } from "../common/contact-details";
+import { SocialLinks } from "../common/social-links";
 
 export function ContactView() {
   return (
@@ -76,6 +77,10 @@ export function ContactView() {
               Share your brief using the enquiry form. Our team will get back to
               you using the contact details you provide.
             </p>
+            <div className="mt-6 text-teal">
+              <h2 className="mb-3 text-sm font-semibold">Follow us</h2>
+              <SocialLinks />
+            </div>
           </div>
         </Reveal>
         <Reveal delay={0.1}>

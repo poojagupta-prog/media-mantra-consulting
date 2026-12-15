@@ -6,6 +6,7 @@ import Image from "next/image";
 import { links, services } from "./data";
 import { ScrollToSection } from "@/components/ui/scroll-to-section";
 import { offices, founderEmail } from "./contact-details";
+import { SocialLinks } from "./social-links";
 
 type CityLink = { name: string; slug: string };
 
@@ -36,6 +37,9 @@ export function Footer({ cities }: { cities: CityLink[] }) {
           <p className="font-mono text-[10px] leading-[1.6] tracking-[.13em] uppercase mt-5 text-white/50">
             Dubai · Gurugram · Australia · Connected to the world
           </p>
+          <div className="mt-4 text-[#92dfd4]">
+            <SocialLinks />
+          </div>
         </div>
         {offices.map((office) => (
           <section
