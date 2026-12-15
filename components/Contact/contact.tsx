@@ -81,6 +81,30 @@ export function ContactView() {
         <Reveal delay={0.1}>
           <ContactForm />
         </Reveal>
+        <section aria-labelledby="office-maps" className="border-t border-black/20 pt-8 lg:col-span-2">
+          <h2 id="office-maps" className="mb-6 text-2xl font-semibold">
+            Office locations
+          </h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {offices.map(({ title, coordinates }) => {
+              const query = encodeURIComponent(coordinates);
+
+              return (
+                <div key={title} className="min-w-0">
+                  <h3 className="mb-3 text-sm font-semibold">{title}</h3>
+                  <iframe
+                    title={`Google Map of ${title}`}
+                    src={`https://maps.google.com/maps?q=${query}&z=16&output=embed`}
+                    loading="lazy"
+                    sandbox="allow-scripts allow-same-origin"
+                    allowFullScreen
+                    className="h-64 w-full rounded-xl border border-black/15"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </section>
   );
