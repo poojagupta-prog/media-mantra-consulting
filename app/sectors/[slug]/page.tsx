@@ -10,6 +10,7 @@ import { ContactModalLink } from "@/components/common/contact-modal-link";
 import { FAQ } from "@/components/common/faq";
 import { BrandStar } from "@/components/ui/brand-star";
 import { SectorMotion } from "./sector-motion";
+import { CTA } from "@/components/Sectors/cta";
 import { portfolioStudies, type PortfolioStudy } from "@/components/CaseStudies/case-studies-data";
 import { photo, sectors } from "@/components/Sectors/sectors-data";
 import { faqJsonLd, sectorFaqs } from "@/components/Sectors/sector-faqs";
@@ -250,6 +251,7 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
           </div>
         </section>
       )}
+      <CTA detailPage />
     </SectorMotion>
   );
 }
