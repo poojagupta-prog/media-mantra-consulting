@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
 import { offices } from "@/components/common/contact-details";
 import { CityMotion } from "./city-motion";
-import type { CityContentData } from "./page";
+import type { CityContentData } from "./city-page";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Globe, MapPin } from "lucide-react";
@@ -18,36 +18,14 @@ const serif = "font-[Georgia,serif] font-normal italic";
 const bodyCopy = "text-[clamp(1rem,1.35vw,1.22rem)] leading-[1.65]";
 const textLink = "text-[.9rem] font-[550] underline decoration-[#85a39e] underline-offset-[.35em] hover:decoration-current";
 
-const languageKey = "city-language";
-
-function subscribeToLanguage(notify: () => void) {
-  window.addEventListener("storage", notify);
-  return () => window.removeEventListener("storage", notify);
-}
-
-function savedArabic() {
-  try {
-    return localStorage.getItem(languageKey) === "ar";
-  } catch {
-    return false;
-  }
-}
-
-export function CityContent({ en, ar }: { en: CityContentData; ar: CityContentData }) {
-  const saved = useSyncExternalStore(subscribeToLanguage, savedArabic, () => false);
-  const [selection, setSelection] = useState<boolean>();
-  const arabic = selection ?? saved;
+export function CityContent({ data, arabic }: { data: CityContentData; arabic: boolean }) {
+  const router = useRouter();
+  const { city, study, services, otherCities } = data;
 
   function changeLanguage(language: string) {
-    setSelection(language === "ar");
-    try {
-      localStorage.setItem(languageKey, language);
-    } catch {
-      // The dropdown still works when browser storage is disabled.
-    }
+    router.push(language === "ar" ? `/ae/${city.slug}` : `/${city.slug}`);
   }
 
-  const { city, study, services, otherCities } = arabic ? ar : en;
   const descriptions: Record<string, string> = city.services;
   const servicesId = city.slug.replace("pr-agencies-in-", "") + "-services";
   const office = offices[0];
@@ -207,7 +185,7 @@ export function CityContent({ en, ar }: { en: CityContentData; ar: CityContentDa
         <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-4">
           {otherCities.map(({ slug, name, hero, country }) => (
             <li key={slug}>
-              <Link href={`/${slug}`} className="group block">
+              <Link href={arabic ? `/ae/${slug}` : `/${slug}`} className="group block">
                 <div className="relative aspect-[3/2] overflow-hidden">
                   <Image src={hero} alt="" fill sizes="(min-width: 1552px) 340px, (min-width: 1024px) 22vw, 45vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
                 </div>
