@@ -7,10 +7,12 @@ import { randomInt } from "node:crypto";
 import { Suspense } from "react";
 import { ArrowDown, ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { ContactModalLink } from "@/components/common/contact-modal-link";
+import { FAQ } from "@/components/common/faq";
 import { BrandStar } from "@/components/ui/brand-star";
 import { SectorMotion } from "./sector-motion";
 import { portfolioStudies, type PortfolioStudy } from "@/components/CaseStudies/case-studies-data";
 import { photo, sectors } from "@/components/Sectors/sectors-data";
+import { faqJsonLd, sectorFaqs } from "@/components/Sectors/sector-faqs";
 
 // Next.js 16.4.6 throws an invariant during dev instant validation for this route.
 export const instant = false;
@@ -84,6 +86,7 @@ async function RandomStudies() {
 
 export default async function SectorPage({ params }: PageProps<"/sectors/[slug]">) {
   const sector = getSector((await params).slug);
+  const faqs = sectorFaqs[sector.slug] ?? [];
   const related = portfolioStudies.filter((study) => study.sector === (sector.caseStudySector ?? sector.title));
 
   const titleWords = sector.title.split(" ");
@@ -132,6 +135,7 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
           <div className="mt-2 flex flex-wrap gap-x-[1.1rem] gap-y-1 font-mono text-[.8rem] font-medium tracking-[.025em] min-[761px]:mt-0 min-[761px]:gap-x-[1.7rem] [&_a]:py-[.35rem] [&_a:hover]:text-teal [&_a:hover]:underline">
             <a href="#overview">Overview</a><a href="#audiences">Audiences</a><a href="#approach">Approach</a>
             <a href="#challenges">Challenges</a><a href="#briefing">Briefing</a><a href="#case-studies">Case studies</a>
+            {faqs.length > 0 && <a href="#faq">FAQ</a>}
           </div>
         </nav>
         <section id="overview" className="grid items-start gap-5 py-(--space) min-[761px]:grid-cols-[1fr_3.2fr] min-[761px]:gap-8">
@@ -230,6 +234,20 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
           )}
         </div>
       </section>
+      {faqs.length > 0 && (
+        <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-28 py-(--space)">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(faqJsonLd(sector.slug)).replace(/</g, "\\u003c"),
+            }}
+          />
+          <div className={split}>
+            <h2 id="faq-heading" className={display}>Frequently asked <em className="text-teal">questions.</em></h2>
+            <FAQ data={faqs.map((faq, id) => ({ ...faq, id }))} />
+          </div>
+        </section>
+      )}
     </SectorMotion>
   );
 }
