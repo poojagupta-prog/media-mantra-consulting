@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { services } from "@/components/common/data";
 import { serviceImages } from "@/lib/service-images";
 
@@ -21,7 +21,6 @@ export function ServicesSlider() {
   const sliderRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -47,7 +46,7 @@ export function ServicesSlider() {
   useEffect(() => {
     const slider = sliderRef.current;
     const track = trackRef.current;
-    if (paused || !slider || !track) return;
+    if (!slider || !track) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const canHover = window.matchMedia("(hover: hover)");
@@ -66,10 +65,10 @@ export function ServicesSlider() {
       } else {
         scrollOneService(track, 1);
       }
-    }, 4000);
+    }, 500);
 
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, []);
 
   function move(direction: -1 | 1) {
     if (direction === -1 ? edges.start : edges.end) return;
@@ -84,15 +83,6 @@ export function ServicesSlider() {
           Our <em className="font-[Georgia,serif] font-normal text-teal">services.</em>
         </h2>
         <div className="flex gap-2">
-          <button
-            type="button"
-            className={`${control} motion-reduce:hidden`}
-            aria-label={paused ? "Resume service autoplay" : "Pause service autoplay"}
-            aria-controls="services-track"
-            onClick={() => setPaused((current) => !current)}
-          >
-            {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
-          </button>
           <button type="button" className={control} aria-label="Previous service" aria-controls="services-track" aria-disabled={edges.start} onClick={() => move(-1)}>
             <ArrowLeft size={20} aria-hidden="true" />
           </button>
