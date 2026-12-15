@@ -10,7 +10,7 @@ export type ContactEnquiry = {
   company: string;
   service: string;
 } & (
-  | { kind?: "contact"; message: string }
+  | { kind?: "contact"; message: string; sectorSlug?: string }
   | { kind: "schedule"; scheduledAt: string; timeZone: string }
 );
 

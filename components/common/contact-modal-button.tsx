@@ -6,5 +6,5 @@ import { Button } from "@/components/ui/button";
 
 export function ContactModalButton({ children }: { children: ReactNode }) {
   const { open } = useContactModal();
-  return <Button onClick={open}>{children}</Button>;
+  return <Button onClick={() => open()}>{children}</Button>;
 }

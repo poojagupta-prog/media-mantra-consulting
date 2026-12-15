@@ -4,7 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 const container =
   "mx-auto w-[min(1440px,calc(100%-112px))] max-[768px]:w-[calc(100%-40px)]";
 
-export function CTA({ detailPage = false }: { detailPage?: boolean }) {
+export function CTA({ sectorSlug }: { sectorSlug?: string }) {
+  const detailPage = Boolean(sectorSlug);
   return (
     <section className="overflow-hidden bg-foreground/80 py-20 text-white md:py-28">
       <div
@@ -31,6 +32,7 @@ export function CTA({ detailPage = false }: { detailPage?: boolean }) {
         </div>
         <ContactModalLink
           href="/contact-us"
+          sectorSlug={sectorSlug}
           className="inline-flex items-center gap-6 rounded-full bg-[#c9eae2] py-3 pl-6 pr-3 text-sm font-medium text-foreground transition-colors hover:bg-white"
         >
           Start a conversation{" "}

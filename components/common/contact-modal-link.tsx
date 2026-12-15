@@ -5,7 +5,10 @@ import type { ComponentProps } from "react";
 import { useContactModal } from "@/hooks/use-contact-modal";
 
 /** Opens the enquiry modal while preserving normal modified-click navigation. */
-export function ContactModalLink(props: Omit<ComponentProps<typeof Link>, "onNavigate">) {
+export function ContactModalLink({
+  sectorSlug,
+  ...props
+}: Omit<ComponentProps<typeof Link>, "onNavigate"> & { sectorSlug?: string }) {
   const { open } = useContactModal();
 
   return (
@@ -14,7 +17,7 @@ export function ContactModalLink(props: Omit<ComponentProps<typeof Link>, "onNav
       aria-haspopup="dialog"
       onNavigate={(event) => {
         event.preventDefault();
-        open();
+        open(sectorSlug);
       }}
     />
   );

@@ -23,25 +23,28 @@ export function ContactModalProvider({
   children: ReactNode;
   endpoint?: string;
 }) {
-  const [mode, setMode] = useState<"contact" | "schedule" | null>(null);
-  const open = useCallback(() => setMode("contact"), []);
-  const close = useCallback(() => setMode(null), []);
+  const [modal, setModal] = useState<
+    { mode: "contact"; sectorSlug?: string } | { mode: "schedule" } | null
+  >(null);
+  const open = useCallback((sectorSlug?: string) => setModal({ mode: "contact", sectorSlug }), []);
+  const close = useCallback(() => setModal(null), []);
 
   return (
-    <ContactModalContext.Provider value={{ isOpen: !!mode, open, close }}>
+    <ContactModalContext.Provider value={{ isOpen: !!modal, open, close }}>
       {children}
       <button
         type="button"
         aria-haspopup="dialog"
-        onClick={() => setMode("schedule")}
+        onClick={() => setModal({ mode: "schedule" })}
         className="fixed bottom-[max(2rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-40 flex items-center gap-2 rounded-full border border-white/50 bg-teal px-4 py-3 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#005e63] sm:left-8 sm:px-5 sm:py-4"
       >
         <CalendarClock size={20} aria-hidden="true" />
         Schedule a Call
       </button>
-      {mode && (
+      {modal && (
         <ContactModal
-          scheduling={mode === "schedule"}
+          scheduling={modal.mode === "schedule"}
+          sectorSlug={modal.mode === "contact" ? modal.sectorSlug : undefined}
           endpoint={endpoint}
           onClose={close}
         />
@@ -57,10 +60,12 @@ function localMinute(date: Date) {
 
 function ContactModal({
   scheduling,
+  sectorSlug,
   endpoint,
   onClose,
 }: {
   scheduling: boolean;
+  sectorSlug?: string;
   endpoint: string;
   onClose: () => void;
 }) {
@@ -162,6 +167,7 @@ function ContactModal({
             } else {
               void submit({
                 ...details,
+                sectorSlug,
                 message: String(data.get("message") ?? "").trim(),
               });
             }

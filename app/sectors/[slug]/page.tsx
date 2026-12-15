@@ -258,7 +258,7 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
           </div>
         </section>
       )}
-      <CTA detailPage />
+      <CTA sectorSlug={sector.slug} />
     </SectorMotion>
   );
 }

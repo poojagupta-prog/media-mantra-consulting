@@ -65,7 +65,7 @@ export function ServicesSlider() {
       } else {
         scrollOneService(track, 1);
       }
-    }, 500);
+    }, 3000);
 
     return () => window.clearInterval(timer);
   }, []);

@@ -4,7 +4,7 @@ import { createContext, useContext } from "react";
 
 export type ContactModalState = {
   isOpen: boolean;
-  open: () => void;
+  open: (sectorSlug?: string) => void;
   close: () => void;
 };
 

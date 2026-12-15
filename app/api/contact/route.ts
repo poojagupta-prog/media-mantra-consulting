@@ -1,5 +1,6 @@
 import { isValidContactPhone } from "@/lib/contact-phone";
 import { services } from "@/components/common/data";
+import { sectors } from "@/components/Sectors/sectors-data";
 import { isIP } from "node:net";
 import nodemailer from "nodemailer";
 
@@ -81,6 +82,9 @@ export async function POST(request: Request) {
 
   const fields = body as Record<string, unknown>;
   const scheduling = fields.kind === "schedule";
+  const sector = scheduling
+    ? undefined
+    : sectors.find(({ slug }) => slug === fields.sectorSlug);
   const limits = {
     name: 120,
     email: 254,
@@ -200,6 +204,7 @@ export async function POST(request: Request) {
         `Phone: ${enquiry.countryCode} ${enquiry.phone}`,
         `Company: ${enquiry.company || "Not provided"}`,
         `Service: ${enquiry.service}`,
+        ...(sector ? [`Sector: ${sector.title}`] : []),
         "",
         ...(scheduling
           ? [`Preferred call time: ${callTime}`, `UTC: ${enquiry.scheduledAt}`]

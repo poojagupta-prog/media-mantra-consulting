@@ -36,7 +36,9 @@ function handler(
     Response,
     Date: clock,
     process: { env },
-    require: (name) => name === "@/lib/contact-phone" ? phoneModule.exports : name === "node:net" ? { isIP } : name === "nodemailer" ? {
+    require: (name) => name === "@/lib/contact-phone" ? phoneModule.exports : name === "@/components/Sectors/sectors-data" ? {
+      sectors: [{ slug: "financial-pr", title: "Financial PR" }],
+    } : name === "node:net" ? { isIP } : name === "nodemailer" ? {
       createTransport(options) {
         onCreateTransport(options);
         return { sendMail };
@@ -140,6 +142,22 @@ test("contact API emails all enquiry details to the fixed recipient with the sub
     assert.ok(email.text.includes(detail));
   }
   assert.doesNotMatch(email.text, /omit me/);
+});
+
+test("enquiry emails identify the source sector only for recognised sector slugs", async () => {
+  let sent;
+  const post = handler(emailEnv, async (email) => {
+    sent = email;
+    return { accepted: ["info@mediamantraconsulting.com"] };
+  });
+
+  assert.equal((await post(request({ ...enquiry, sectorSlug: "financial-pr" }))).status, 200);
+  assert.match(sent.text, /^Sector: Financial PR$/m);
+
+  for (const sectorSlug of [undefined, "unknown-sector", "financial-pr\nOther text"]) {
+    assert.equal((await post(request({ ...enquiry, sectorSlug }))).status, 200);
+    assert.doesNotMatch(sent.text, /^Sector:/m);
+  }
 });
 
 test("configured recipients support comma-separated addresses and case-insensitive acceptance", async () => {
