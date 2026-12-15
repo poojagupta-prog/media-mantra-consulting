@@ -243,7 +243,9 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
             }}
           />
           <div className={split}>
-            <h2 id="faq-heading" className={display}>Frequently asked <em className="text-teal">questions.</em></h2>
+            <h2 id="faq-heading" className={`${display} self-start min-[761px]:sticky min-[761px]:top-30`}>
+              Frequently asked <em className="text-teal">questions.</em>
+            </h2>
             <FAQ data={faqs.map((faq, id) => ({ ...faq, id }))} />
           </div>
         </section>
