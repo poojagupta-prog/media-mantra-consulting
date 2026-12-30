@@ -1,4 +1,5 @@
 import { schoolLaunchStory } from "./21k-school-story";
+import { armafStory } from "./armaf-story";
 import { bnwStory } from "./bnw-story";
 import { centurionStory } from "./centurion-story";
 import type { CaseStudyStory } from "./story-types";
@@ -13,6 +14,7 @@ const atlys = getPortfolioStudy("atlys-uae-travel-technology-pr")!;
 /** Ordered, optional sections. Adding a story never requires changing the route. */
 export const caseStudyStories: Record<string, CaseStudyStory> = {
   "21k-school": schoolLaunchStory,
+  "armaf-influencer-campaign": armafStory,
   "bnw-developments-taj-wellington-mews": bnwStory,
   "bradford-international-alliance-education-pr": educationStory,
   "centurion-properties-uae-real-estate-pr": centurionStory,

@@ -52,9 +52,9 @@ export default function CaseStudiesPage() {
           </h2>
           <div className="mt-12 flex flex-wrap items-end justify-between gap-8 border-t border-white/20 pt-7">
             <p className="max-w-[560px] text-sm leading-7 text-white/70 md:text-base">
-              Explore the thinking behind consumer technology, travel, education
-              and real estate campaigns, from brand narratives to regional media
-              outcomes.
+              Explore how we worked with journalists and creators on campaigns
+              across consumer technology, travel, education, real estate and
+              fragrance.
             </p>
             <a
               href="#work"

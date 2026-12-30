@@ -274,6 +274,28 @@ const entries = [
     ],
     gallery: [],
   },
+  {
+    slug: "armaf-influencer-campaign",
+    sector: "Fragrance",
+    source: {
+      brand: "ARMAF",
+      title: "How ARMAF brought fragrance to Instagram Reels",
+      description: "More than 112 creators described ARMAF fragrances in their own words. Their Instagram Reels drew over 5 million views across the campaign.",
+      image: "/images/case-studies/armaf/perfume-mist.webp",
+      alt: "AI-generated illustration of a glass perfume bottle spraying a fine mist over rose petals in warm sunlight",
+      services: ["Influencer Marketing", "Creator Partnerships", "Short-form Video"],
+      challenge: "Build awareness of ARMAF fragrances across MENA and give viewers a reason to try a scent they couldn’t smell on screen.",
+      approach: "Pair local voices with regional creators and let each describe the fragrances in the language and style their followers know.",
+    },
+    execution: "Media Mantra Consulting worked with nano, micro, mid-tier and macro creators on Instagram Reels in languages including Arabic, Farsi, Urdu and French.",
+    result: "The campaign recorded 12M+ total reach, 5M+ cumulative views and an average engagement rate of 8.4%.",
+    metrics: [
+      { value: "12M+", label: "Total reach" },
+      { value: "5M+", label: "Cumulative views" },
+      { value: "8.4%", label: "Average engagement rate" },
+    ],
+    gallery: [],
+  },
 ] as const;
 
 export const portfolioSectors = [

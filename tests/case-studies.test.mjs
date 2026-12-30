@@ -18,6 +18,7 @@ for (const [slug, theme, metrics, galleryCount] of [
   ["real-estate-sector-pr-portfolio", "architecture", ["115+", "6", "2"], 0],
   ["bradford-international-alliance-education-pr", "academy", ["115", "8", "4"], 0],
   ["deca-unico-partnership-pr-campaign", "alliance", ["15", "2", "19M+"], 0],
+  ["armaf-influencer-campaign", "alliance", ["12M+", "5M+", "8.4%"], 0],
 ]) {
   test(`${slug}: server-rendered story, metadata, navigation and images`, async () => {
     const response = await fetch(`${origin}/case-studies/${slug}`);
@@ -27,19 +28,23 @@ for (const [slug, theme, metrics, galleryCount] of [
     const find = (predicate) => elements(document, predicate);
     assert.equal(find((node) => node.name === "h1").length, 1);
     assert.match(html, new RegExp(`cs-${theme}`));
-    assert.ok(text(find((node) => node.name === "article" && node.attribs.class?.includes("cs-story"))[0]).split(/\s+/).length > 700, "Long-form content must be present in the server response");
+    const article = find((node) => node.name === "article" && node.attribs.class?.includes("cs-story"))[0];
+    assert.ok(text(article).split(/\s+/).length > 700, "Long-form content must be present in the server response");
     assert.ok(find((node) => node.name === "link" && node.attribs.rel === "canonical")[0].attribs.href.endsWith(`/case-studies/${slug}`));
     assert.ok(find((node) => node.name === "meta" && node.attribs.property === "og:image")[0].attribs.content.startsWith("https://"));
-    const schema = JSON.parse(elementsIncludingScripts(document).find((node) => node.name === "script" && node.attribs.type === "application/ld+json").children[0].data);
-    assert.equal(schema["@graph"][0]["@type"], "Article");
-    assert.equal(schema["@graph"][1].itemListElement.length, 3);
+    const schemas = elementsIncludingScripts(article)
+      .filter((node) => node.name === "script" && node.attribs.type === "application/ld+json")
+      .map((node) => JSON.parse(node.children[0].data));
+    const schema = schemas.find((item) => item["@type"] === "Article");
+    assert.ok(schema?.url.endsWith(`/case-studies/${slug}`));
+    assert.equal(schemas.find((item) => item["@type"] === "BreadcrumbList").itemListElement.length, 3);
     const ids = find((node) => Boolean(node.attribs.id)).map((node) => node.attribs.id);
     assert.equal(ids.length, new Set(ids).size, "Anchor IDs must be unique");
     for (const link of find((node) => node.name === "a" && node.attribs.href?.startsWith("#"))) {
       assert.ok(ids.includes(link.attribs.href.slice(1)), `Broken chapter link: ${link.attribs.href}`);
     }
     for (const metric of metrics) assert.ok(find((node) => node.attribs.class === "cs-number").some((node) => text(node) === metric), `Missing server-rendered metric ${metric}`);
-    assert.equal(find((node) => node.name === "button" && node.attribs["aria-haspopup"] === "dialog").length, galleryCount);
+    assert.equal(find((node) => node.attribs.class === "cs-gallery-open" && node.attribs["aria-haspopup"] === "dialog").length, galleryCount);
     if (galleryCount) assert.ok(find((node) => node.name === "dialog" && node.attribs["aria-labelledby"] === "cs-lightbox-title").length);
     assert.equal(find((node) => ["a", "iframe", "embed", "object"].includes(node.name) && /\.pdf(?:$|[?#])/i.test(node.attribs.href || node.attribs.src || node.attribs.data || "")).length, 0, "Do not link or embed source PDFs");
     if (theme === "academy") {
@@ -52,8 +57,19 @@ for (const [slug, theme, metrics, galleryCount] of [
       assert.match(text(results), /schedule lists nine entries/);
       assert.equal(find((node) => node.name === "li" && node.parent?.attribs.class === "cs-timeline-list").length, 4);
     }
-    if (theme === "alliance") {
-      assert.equal(schema["@graph"][0].about["@type"], "Thing");
+    if (slug === "armaf-influencer-campaign") {
+      assert.deepEqual(schema.about, { "@type": "Organization", name: "ARMAF" });
+      assert.match(text(article), /112\+ creators/);
+      assert.equal(elements(article, (node) => node.name === "details" && node.attribs.name === "faq").length, 10);
+      const creators = find((node) => node.attribs.id === "creators")[0];
+      const rows = elements(creators, (node) => node.name === "dt");
+      assert.equal(rows.length, 8);
+      const values = (row) => elements(row.parent, (node) => ["dt", "strong", "span"].includes(node.name)).map(text);
+      assert.deepEqual(values(rows[0]), ["Charlotte Briggs", "412K views", "6.2% engagement"]);
+      assert.deepEqual(values(rows[7]), ["Esraa Hesham", "203K views", "12.1% engagement"]);
+    }
+    if (slug === "deca-unico-partnership-pr-campaign") {
+      assert.equal(schema.about["@type"], "Thing");
       assert.match(text(document), /not verified views/);
       assert.match(text(document), /overlap with the DECA work/);
       assert.ok(!/lorem ipsum/i.test(text(document)), "Do not reproduce placeholder coverage mockups");
@@ -71,7 +87,7 @@ for (const [slug, theme, metrics, galleryCount] of [
         assert.ok(project && text(project).includes(client), `Missing client section: ${client}`);
         assert.deepEqual(elements(project, (node) => node.name === "dd").map(text), values, `Metrics must remain attributed to ${client}`);
       }
-      assert.equal(schema["@graph"][0].about["@type"], "Thing");
+      assert.equal(schema.about["@type"], "Thing");
       assert.match(text(document), /AI-generated architectural illustration/);
       assert.equal(find((node) => ["a", "iframe", "embed", "object"].includes(node.name) && /\.pdf(?:$|[?#])/i.test(node.attribs.href || node.attribs.src || node.attribs.data || "")).length, 0, "Do not publish or embed the source presentation");
     }
@@ -103,9 +119,15 @@ test("listing includes all stories and unique sector filters; unknown stories ar
   const html = await response.text();
   for (const slug of ["boat-middle-east-pr-campaign", "atlys-uae-travel-technology-pr", "real-estate-sector-pr-portfolio", "bradford-international-alliance-education-pr", "deca-unico-partnership-pr-campaign", "centurion-properties-uae-real-estate-pr"]) assert.ok(html.includes(`/case-studies/${slug}`));
   const listing = parseDocument(html);
-  const filters = elements(listing, (node) => node.name === "button" && node.attribs["aria-pressed"] !== undefined).map(text);
-  assert.equal(filters.length, new Set(filters).size);
-  assert.ok(filters.includes("Real Estate PR") && filters.includes("Education PR"));
+  assert.ok(html.includes("/case-studies/armaf-influencer-campaign"));
+  // The streamed listing can include both the Suspense fallback and resolved filters.
+  const groups = elements(listing, (node) => node.attribs["aria-label"] === "Filter case studies by sector");
+  assert.ok(groups.length);
+  for (const group of groups) {
+    const filters = elements(group, (node) => node.name === "button" && node.attribs["aria-pressed"] !== undefined).map(text);
+    assert.equal(filters.length, new Set(filters).size);
+    assert.ok(filters.includes("Real Estate PR") && filters.includes("Education PR") && filters.includes("Fragrance"));
+  }
   const missing = await fetch(`${origin}/case-studies/no-such-campaign`);
   // Cache Components can stream the shell before notFound() runs. Next then
   // retains HTTP 200 and injects noindex, as documented for streamed responses.

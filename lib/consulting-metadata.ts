@@ -242,6 +242,13 @@ const pageDetails: Record<string, PageDetails> = {
     keywords: ["DECA × UNICO PR case study", "UAE PR campaign", "Dubai PR results"],
     article: true,
   },
+  "/case-studies/armaf-influencer-campaign": {
+    title: "ARMAF Influencer Campaign Case Study | Media Mantra",
+    description: "How Media Mantra worked with 112+ creators to promote ARMAF fragrances across MENA on Instagram Reels, with 5M+ views and 8.4% average engagement.",
+    socialTitle: "How ARMAF brought fragrance to Instagram Reels",
+    keywords: ["ARMAF", "MENA influencer marketing", "Instagram Reels campaign", "fragrance marketing"],
+    article: true,
+  },
   "/case-studies/21k-school": {
     title: "21K School UAE Launch | Education PR Case Study",
     description: "How Media Mantra introduced 21K School’s Global North Cohort to GCC and expat families through seven English and Arabic media placements in the UAE.",
